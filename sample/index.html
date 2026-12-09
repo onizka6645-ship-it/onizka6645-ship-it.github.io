@@ -982,6 +982,25 @@
     border-radius: 0 !important; background: transparent no-repeat center/contain !important;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b4a63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1.8 12S6 5.6 12 5.6 22.2 12 22.2 12 18 18.4 12 18.4 1.8 12 1.8 12z'/><circle cx='12' cy='12' r='3.1'/></svg>") !important; margin: 0 8px 0 0 !important; flex: 0 0 auto;
   }
+
+  /* 추천 번호 크게 + 카드 색감 */
+  .l-num {
+    font-size: 19px !important; font-weight: 900 !important; letter-spacing: -0.01em;
+    padding: 9px 18px !important; border-radius: 12px !important;
+    background: linear-gradient(140deg, #3f6a8a 0%, #274a63 100%) !important;
+    color: #ffffff !important; box-shadow: 0 6px 16px rgba(39, 74, 99, 0.28);
+  }
+  .l-card-head { background: linear-gradient(170deg, #e3eefa 0%, #f4f9fd 100%) !important; border-bottom: 1px solid #d9e5f0 !important; }
+  .l-addr { color: #16222c !important; font-size: 18px !important; }
+  .l-dong { color: #3f6a8a !important; font-weight: 700 !important; font-size: 12.5px !important; }
+  .spec-v { background: #eaf2fa !important; border-left: 4px solid #3f6a8a !important; }
+  .l-card-body > .specs > .spec:nth-child(2) .spec-v { border-left-color: #6b8ea8 !important; background: #eef4f9 !important; }
+  .map-chip { background: rgba(39, 74, 99, 0.88) !important; }
+  .f-btn.active { background: #274a63 !important; }
+  @media (prefers-color-scheme: dark) {
+    .l-card-head { background: linear-gradient(170deg, #1d2a37 0%, #161d26 100%) !important; }
+    .spec-v { background: #1d2733 !important; }
+  }
 </style>
 </head>
 <body>
