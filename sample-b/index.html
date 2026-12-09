@@ -645,6 +645,16 @@
   .l-card { border-radius: 4px; box-shadow: none; border: 1px solid #ddd0bc; }
   .price-main { font-family: Hahmlet, serif; font-size: 17px; }
   .cmp th { font-weight: 800; color: #8a6f52; }
+  /* 비교표 세로 칸 구분선 */
+  table.cmp th + th,
+  table.cmp td + td { border-left: 1px solid var(--border); }
+  table.cmp th { padding-left: 9px; padding-right: 9px; }
+  table.cmp td { padding-left: 9px; padding-right: 9px; }
+  table.cmp th:first-child,
+  table.cmp td:first-child { padding-left: 4px; padding-right: 6px; color: var(--text-muted); }
+  table.cmp th:last-child,
+  table.cmp td:last-child { border-right: 0; }
+  table.cmp { border-top: 1px solid var(--border); }
 </style>
 </head>
 <body>
