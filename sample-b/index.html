@@ -726,6 +726,13 @@
     table.cmp thead th { border-bottom-color: #eef1f4 !important; }
     table.cmp tbody td { border-bottom: 1px solid rgba(226, 233, 240, 0.18) !important; }
   }
+
+  /* 세로 구분선 강제 */
+  table.cmp th + th, table.cmp td + td { border-left: 1px solid rgba(34, 44, 52, 0.16) !important; }
+  table.cmp th:first-child, table.cmp td:first-child { border-left: 0 !important; }
+  @media (prefers-color-scheme: dark) {
+    table.cmp th + th, table.cmp td + td { border-left: 1px solid rgba(226, 233, 240, 0.18) !important; }
+  }
 </style>
 </head>
 <body>
