@@ -963,12 +963,6 @@
   }
 
   /* 추천 번호 크게 + 카드 색감 */
-  .l-num {
-    font-size: 19px !important; font-weight: 900 !important; letter-spacing: -0.01em;
-    padding: 9px 18px !important; border-radius: 12px !important;
-    background: linear-gradient(140deg, #3f6a8a 0%, #274a63 100%) !important;
-    color: #ffffff !important; box-shadow: 0 6px 16px rgba(39, 74, 99, 0.28);
-  }
   .l-card-head { background: linear-gradient(170deg, #e3eefa 0%, #f4f9fd 100%) !important; border-bottom: 1px solid #d9e5f0 !important; }
   .l-addr { color: #16222c !important; font-size: 18px !important; }
   .l-dong { color: #3f6a8a !important; font-weight: 700 !important; font-size: 12.5px !important; }
@@ -1003,6 +997,42 @@
     background: none !important; box-shadow: none !important; border: 0 !important;
     padding: 0 !important; border-radius: 0 !important;
     color: #3f6a8a !important; font-size: 19px !important; font-weight: 900 !important; letter-spacing: -0.02em;
+  }
+
+  /* 추천 번호 박스 원래대로 */
+  .l-num {
+    background: var(--brand) !important; color: #ffffff !important;
+    padding: 4px 11px !important; border-radius: 999px !important;
+    font-size: 11px !important; font-weight: 800 !important;
+    letter-spacing: 0.02em !important; box-shadow: none !important;
+  }
+
+  /* 항목 박스에 결을 넣기 */
+  .spec-v {
+    background: linear-gradient(135deg, #f6fbff 0%, #e3eef8 100%) !important;
+    border: 1px solid #d2e2f0 !important;
+    border-left: 4px solid #3f6a8a !important;
+    box-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(39, 74, 99, 0.06) !important;
+  }
+  .l-card-body > .specs > .spec:nth-child(2) .spec-v {
+    background: linear-gradient(135deg, #f8fbff 0%, #eaf2f9 100%) !important;
+    border-left-color: #6b8ea8 !important;
+    border-color: #d9e5ef !important;
+  }
+  .price-wrap .price-box {
+    background: linear-gradient(160deg, #2f5370 0%, #1c2f41 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-left: 4px solid #8fb6d2 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 24px rgba(26, 46, 62, 0.26) !important;
+  }
+  .spec-v::after, .price-box::after {
+    content: ""; display: block; position: absolute; right: 0; top: 0; bottom: 0;
+    width: 26px; border-radius: 0 12px 12px 0;
+    background: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    .spec-v { background: linear-gradient(135deg, #1b2532 0%, #151d27 100%) !important; border-color: #2b3846 !important; border-left-color: #6b8ea8 !important; box-shadow: none !important; }
+    .price-wrap .price-box { border-left-color: #4d7b9c !important; }
   }
 </style>
 </head>
