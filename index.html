@@ -15,6 +15,13 @@
   p { margin: 0 0 18px; color: #555a64; font-size: 14px; }
   a { display: block; text-decoration: none; background: #17253b; color: #fff; font-weight: 700; padding: 13px; border-radius: 11px; margin-bottom: 10px; }
   a.sub { background: #f9f9f7; color: #181a1f; border: 1px solid #e5e5df; margin-bottom: 0; }
+
+  /* 세로 칸 구분선 */
+  table.cmp th + th, table.cmp td + td { border-left: 1px solid rgba(34, 44, 52, 0.16) !important; }
+  table.cmp th:last-child, table.cmp td:last-child { border-right: 0 !important; }
+  @media (prefers-color-scheme: dark) {
+    table.cmp th + th, table.cmp td + td { border-left: 1px solid rgba(226, 233, 240, 0.18) !important; }
+  }
 </style>
 </head>
 <body>
