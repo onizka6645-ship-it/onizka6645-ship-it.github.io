@@ -784,6 +784,38 @@
     table.cmp thead th + th, table.cmp tbody td + td { border-left: 1px solid rgba(240, 242, 246, 0.08) !important; }
     table.cmp tbody td { border-bottom: 1px solid rgba(240, 242, 246, 0.10) !important; }
   }
+
+  /* ==== 최종 디자인: 금액 우선 ==== */
+  .l-card-body { padding-top: 12px !important; gap: 9px !important; }
+  .price-box, .l-card-body > .price-box {
+    background: #25313d !important; border: 0 !important; border-radius: 12px !important;
+    padding: 14px 16px 15px !important;
+  }
+  .price-box .price-k { color: rgba(255,255,255,0.62) !important; font-size: 11px !important; letter-spacing: 0.14em; margin-bottom: 6px !important; }
+  .price-box .price-main { color: #ffffff !important; font-size: 18.5px !important; font-weight: 800 !important; letter-spacing: -0.02em; line-height: 1.35; }
+  .price-box .price-sub { color: rgba(255,255,255,0.66) !important; font-size: 12.5px !important; margin-top: 5px; }
+  .nego-tag { background: rgba(255,255,255,0.18) !important; color: #ffffff !important; border: 0 !important; }
+  .l-card-body > .blk { background: var(--surface-sub) !important; border: 1px solid var(--border) !important; border-radius: 12px !important; padding: 11px 13px 12px !important; }
+  .l-floor { font-size: 11px !important; letter-spacing: 0.14em; color: var(--text-muted) !important; margin-bottom: 8px !important; }
+  .map-wrap img { height: 104px !important; width: 100% !important; object-fit: cover !important; display: block; }
+  .map-chip { font-size: 10.5px !important; padding: 3px 8px !important; }
+  .roadview-btn {
+    display: inline-block !important; margin-top: 9px !important; padding: 6px 11px !important;
+    border: 1px solid var(--border) !important; border-radius: 999px !important;
+    background: var(--surface) !important; color: var(--text-sub) !important;
+    font-size: 11.5px !important; font-weight: 600 !important; text-decoration: none;
+  }
+  .l-card-body > .specs { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 9px !important; }
+  .l-card-body > .specs > .spec { background: var(--surface-sub) !important; border: 1px solid var(--border) !important; border-radius: 12px !important; padding: 11px 13px !important; }
+  .spec-k { font-size: 11px !important; letter-spacing: 0.12em; color: var(--text-muted) !important; margin-bottom: 5px !important; }
+  .spec-v { font-size: 15.5px !important; font-weight: 700 !important; color: var(--text) !important; }
+  .l-addr { font-size: 17px !important; letter-spacing: -0.025em; }
+  @media (prefers-color-scheme: dark) {
+    .price-box, .l-card-body > .price-box { background: #2b3743 !important; }
+    .roadview-btn { background: var(--surface-sub) !important; }
+  }
+  /* 비교표: 주소 한 줄 */
+  table.cmp tbody td:nth-child(2) { white-space: nowrap !important; font-size: 13.5px !important; }
 </style>
 </head>
 <body>
@@ -822,7 +854,7 @@
       <tbody>
         <tr>
           <td class="num-badge"><span>1.</span></td>
-          <td>역삼동 752-49번지 지하1층</td>
+          <td>역삼동 752-49 지하1층</td>
           <td class="mono">약 35평</td>
           <td class="mono num money">4,000만</td>
           <td class="mono num money">200만</td>
@@ -831,7 +863,7 @@
         </tr>
         <tr>
           <td class="num-badge"><span>2.</span></td>
-          <td>역삼동 633-1번지 지하1층</td>
+          <td>역삼동 633-1 지하1층</td>
           <td class="mono">약 40평</td>
           <td class="mono num money">3,000만</td>
           <td class="mono num money">220만</td>
@@ -840,7 +872,7 @@
         </tr>
         <tr>
           <td class="num-badge"><span>3.</span></td>
-          <td>도곡동 416-9번지 지하1층</td>
+          <td>도곡동 416-9 지하1층</td>
           <td class="mono">약 25평</td>
           <td class="mono num money">2,000만</td>
           <td class="mono num money">150만</td>
@@ -849,7 +881,7 @@
         </tr>
         <tr>
           <td class="num-badge"><span>4.</span></td>
-          <td>역삼동 613-22번지 지하2층</td>
+          <td>역삼동 613-22 지하2층</td>
           <td class="mono">약 40평</td>
           <td class="mono num money">3,000만</td>
           <td class="mono num money">250만</td>
@@ -872,7 +904,12 @@
         <h2 class="l-addr">서울시 강남구 역삼동 752-49번지 지하1층</h2>
                 </div>
         <div class="l-card-body">
-          <section class="blk">
+          <div class="price-box">
+          <div class="price-k">금액</div>
+          <div class="price-main">보증금 4,000만 / 월세 200만 <span class="nego-tag">조율가능</span></div>
+          <div class="price-sub">관리비 20만 (월 고정 합계 220만)</div>
+        </div>
+        <section class="blk">
           <div class="l-floor">위치</div>
         <a class="map-wrap" href="https://map.kakao.com/link/map/%EC%97%AD%EC%82%BC%EB%8F%99%20752-49,37.494681,127.033505">
           <img src="map1.jpg" alt="역삼동 752-49 위치 지도">
@@ -880,11 +917,6 @@
         </a>
         <a class="roadview-btn" href="https://map.kakao.com/link/roadview/37.494681,127.033505" target="_blank" rel="noopener">외관 거리뷰 보기 ↗</a>
         </section>
-        <div class="price-box">
-          <div class="price-k">금액</div>
-          <div class="price-main">보증금 4,000만 / 월세 200만 <span class="nego-tag">조율가능</span></div>
-          <div class="price-sub">관리비 20만 (월 고정 합계 220만)</div>
-        </div>
         <div class="specs">
           <div class="spec">
             <div class="spec-k">전용면적</div>
@@ -913,7 +945,12 @@
         <h2 class="l-addr">서울시 강남구 역삼동 633-1번지 지하1층</h2>
                 </div>
         <div class="l-card-body">
-          <section class="blk">
+          <div class="price-box">
+          <div class="price-k">금액</div>
+          <div class="price-main">보증금 3,000만 / 월세 220만</div>
+          <div class="price-sub">관리비 15만 (월 고정 합계 235만)</div>
+        </div>
+        <section class="blk">
           <div class="l-floor">위치</div>
         <a class="map-wrap" href="https://map.kakao.com/link/map/%EC%97%AD%EC%82%BC%EB%8F%99%20633-1,37.502891,127.030649">
           <img src="map2.jpg" alt="역삼동 633-1 위치 지도">
@@ -921,11 +958,6 @@
         </a>
         <a class="roadview-btn" href="https://map.kakao.com/link/roadview/37.502891,127.030649" target="_blank" rel="noopener">외관 거리뷰 보기 ↗</a>
         </section>
-        <div class="price-box">
-          <div class="price-k">금액</div>
-          <div class="price-main">보증금 3,000만 / 월세 220만</div>
-          <div class="price-sub">관리비 15만 (월 고정 합계 235만)</div>
-        </div>
         <div class="specs">
           <div class="spec">
             <div class="spec-k">전용면적</div>
@@ -954,7 +986,12 @@
         <h2 class="l-addr">서울시 강남구 도곡동 416-9번지 지하1층</h2>
                 </div>
         <div class="l-card-body">
-          <section class="blk">
+          <div class="price-box">
+          <div class="price-k">금액</div>
+          <div class="price-main">보증금 2,000만 / 월세 150만</div>
+          <div class="price-sub">관리비 30만 (월 고정 합계 180만)</div>
+        </div>
+        <section class="blk">
           <div class="l-floor">위치</div>
         <a class="map-wrap" href="https://map.kakao.com/link/map/%EB%8F%84%EA%B3%A1%EB%8F%99%20416-9,37.48516,127.043895">
           <img src="map3.jpg" alt="도곡동 416-9 위치 지도">
@@ -962,11 +999,6 @@
         </a>
         <a class="roadview-btn" href="https://map.kakao.com/link/roadview/37.48516,127.043895" target="_blank" rel="noopener">외관 거리뷰 보기 ↗</a>
         </section>
-        <div class="price-box">
-          <div class="price-k">금액</div>
-          <div class="price-main">보증금 2,000만 / 월세 150만</div>
-          <div class="price-sub">관리비 30만 (월 고정 합계 180만)</div>
-        </div>
         <div class="specs">
           <div class="spec">
             <div class="spec-k">전용면적</div>
@@ -995,7 +1027,12 @@
         <h2 class="l-addr">서울시 강남구 역삼동 613-22번지 지하2층</h2>
                 </div>
         <div class="l-card-body">
-          <section class="blk">
+          <div class="price-box">
+          <div class="price-k">금액</div>
+          <div class="price-main">보증금 3,000만 / 월세 250만</div>
+          <div class="price-sub">관리비 30만 (월 고정 합계 280만)</div>
+        </div>
+        <section class="blk">
           <div class="l-floor">위치</div>
         <a class="map-wrap" href="https://map.kakao.com/link/map/%EC%97%AD%EC%82%BC%EB%8F%99%20613-22,37.505331,127.030839">
           <img src="map4.jpg" alt="역삼동 613-22 위치 지도">
@@ -1003,11 +1040,6 @@
         </a>
         <a class="roadview-btn" href="https://map.kakao.com/link/roadview/37.505331,127.030839" target="_blank" rel="noopener">외관 거리뷰 보기 ↗</a>
         </section>
-        <div class="price-box">
-          <div class="price-k">금액</div>
-          <div class="price-main">보증금 3,000만 / 월세 250만</div>
-          <div class="price-sub">관리비 30만 (월 고정 합계 280만)</div>
-        </div>
         <div class="specs">
           <div class="spec">
             <div class="spec-k">전용면적</div>
