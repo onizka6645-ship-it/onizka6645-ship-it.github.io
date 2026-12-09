@@ -565,16 +565,7 @@
 
 
   .summary-title { display: flex; align-items: center; gap: 8px; }
-  .summary-title::before {
-    content: ""; width: 17px; height: 17px; flex: 0 0 auto;
-    background-color: currentColor;
-    -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'><circle cx='10.5' cy='10.5' r='6.6'/><path d='M15.6 15.6l4.6 4.6'/></svg>");
-    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'><circle cx='10.5' cy='10.5' r='6.6'/><path d='M15.6 15.6l4.6 4.6'/></svg>");
-    -webkit-mask-size: contain; mask-size: contain;
-    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-    -webkit-mask-position: center; mask-position: center;
-    opacity: 0.9;
-  }
+  .summary-title .sum-icon { flex: 0 0 auto; display: block; opacity: 0.9; }
 
   /* 비교표 세로 구분선 */
   table.cmp { border-collapse: collapse; }
@@ -607,7 +598,7 @@
   </div>
 
   <div class="summary-card">
-    <div class="summary-title">한눈에 비교하기</div>
+    <div class="summary-title"><svg class="sum-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.6 15.6l4.6 4.6"/></svg>한눈에 비교하기</div>
     <table class="cmp">
       <thead>
         <tr>
