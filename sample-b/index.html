@@ -741,6 +741,49 @@
   table.cmp tbody td.num,
   table.cmp tbody td.money { font-weight: 500 !important; color: var(--text-sub) !important; }
   table.cmp thead th { font-size: 12px !important; color: var(--text-muted) !important; }
+
+  /* 카드 안 정보 박스 분리 */
+  .l-card-body { display: flex; flex-direction: column; gap: 10px; }
+  .l-card-body > .blk,
+  .l-card-body > .price-box,
+  .l-card-body > .specs > .spec {
+    background: var(--surface-sub); border: 1px solid var(--border); border-radius: 10px; padding: 12px 13px;
+  }
+  .l-card-body > .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 0; }
+  .l-card-body > .price-box { border-top: 1px solid var(--border); }
+  .l-floor, .price-k, .spec-k { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 7px; }
+  .l-floor::before, .price-k::before, .spec-k::before { display: none; }
+  .map-wrap { border-radius: 8px; overflow: hidden; display: block; }
+  .roadview-btn { margin-top: 8px; }
+  .price-box .price-main { font-size: 16px; }
+
+  /* 비교표 마감 정리 */
+  .summary-card { border-radius: 12px; }
+  table.cmp { border-collapse: collapse; }
+  table.cmp thead th {
+    font-size: 11.5px !important; font-weight: 700 !important; letter-spacing: 0.09em;
+    color: var(--text-muted) !important; padding: 10px 9px 9px !important;
+    border-bottom: 1px solid rgba(31, 35, 41, 0.35) !important; border-left: 0 !important;
+  }
+  table.cmp tbody td {
+    padding: 12px 9px !important; border-bottom: 1px solid rgba(31, 35, 41, 0.10) !important;
+    border-left: 0 !important;
+  }
+  table.cmp thead th + th, table.cmp tbody td + td {
+    border-left: 1px solid rgba(31, 35, 41, 0.07) !important;
+  }
+  table.cmp tbody tr:last-child td { border-bottom: 0 !important; }
+  table.cmp tbody td:nth-child(2), table.cmp tbody td:nth-child(3) {
+    font-size: 14.5px !important; font-weight: 800 !important; color: var(--text) !important; letter-spacing: -0.015em;
+  }
+  table.cmp tbody td.mono, table.cmp tbody td.num, table.cmp tbody td.money {
+    font-weight: 500 !important; color: var(--text-sub) !important; font-size: 12.5px !important;
+  }
+  @media (prefers-color-scheme: dark) {
+    table.cmp thead th { border-bottom-color: rgba(240, 242, 246, 0.4) !important; }
+    table.cmp thead th + th, table.cmp tbody td + td { border-left: 1px solid rgba(240, 242, 246, 0.08) !important; }
+    table.cmp tbody td { border-bottom: 1px solid rgba(240, 242, 246, 0.10) !important; }
+  }
 </style>
 </head>
 <body>
@@ -829,12 +872,14 @@
         <h2 class="l-addr">서울시 강남구 역삼동 752-49번지 지하1층</h2>
                 </div>
         <div class="l-card-body">
+          <section class="blk">
           <div class="l-floor">위치</div>
         <a class="map-wrap" href="https://map.kakao.com/link/map/%EC%97%AD%EC%82%BC%EB%8F%99%20752-49,37.494681,127.033505">
           <img src="map1.jpg" alt="역삼동 752-49 위치 지도">
           <span class="map-chip">지도 크게 보기 ↗</span>
         </a>
         <a class="roadview-btn" href="https://map.kakao.com/link/roadview/37.494681,127.033505" target="_blank" rel="noopener">외관 거리뷰 보기 ↗</a>
+        </section>
         <div class="price-box">
           <div class="price-k">금액</div>
           <div class="price-main">보증금 4,000만 / 월세 200만 <span class="nego-tag">조율가능</span></div>
@@ -868,12 +913,14 @@
         <h2 class="l-addr">서울시 강남구 역삼동 633-1번지 지하1층</h2>
                 </div>
         <div class="l-card-body">
+          <section class="blk">
           <div class="l-floor">위치</div>
         <a class="map-wrap" href="https://map.kakao.com/link/map/%EC%97%AD%EC%82%BC%EB%8F%99%20633-1,37.502891,127.030649">
           <img src="map2.jpg" alt="역삼동 633-1 위치 지도">
           <span class="map-chip">지도 크게 보기 ↗</span>
         </a>
         <a class="roadview-btn" href="https://map.kakao.com/link/roadview/37.502891,127.030649" target="_blank" rel="noopener">외관 거리뷰 보기 ↗</a>
+        </section>
         <div class="price-box">
           <div class="price-k">금액</div>
           <div class="price-main">보증금 3,000만 / 월세 220만</div>
@@ -907,12 +954,14 @@
         <h2 class="l-addr">서울시 강남구 도곡동 416-9번지 지하1층</h2>
                 </div>
         <div class="l-card-body">
+          <section class="blk">
           <div class="l-floor">위치</div>
         <a class="map-wrap" href="https://map.kakao.com/link/map/%EB%8F%84%EA%B3%A1%EB%8F%99%20416-9,37.48516,127.043895">
           <img src="map3.jpg" alt="도곡동 416-9 위치 지도">
           <span class="map-chip">지도 크게 보기 ↗</span>
         </a>
         <a class="roadview-btn" href="https://map.kakao.com/link/roadview/37.48516,127.043895" target="_blank" rel="noopener">외관 거리뷰 보기 ↗</a>
+        </section>
         <div class="price-box">
           <div class="price-k">금액</div>
           <div class="price-main">보증금 2,000만 / 월세 150만</div>
@@ -946,12 +995,14 @@
         <h2 class="l-addr">서울시 강남구 역삼동 613-22번지 지하2층</h2>
                 </div>
         <div class="l-card-body">
+          <section class="blk">
           <div class="l-floor">위치</div>
         <a class="map-wrap" href="https://map.kakao.com/link/map/%EC%97%AD%EC%82%BC%EB%8F%99%20613-22,37.505331,127.030839">
           <img src="map4.jpg" alt="역삼동 613-22 위치 지도">
           <span class="map-chip">지도 크게 보기 ↗</span>
         </a>
         <a class="roadview-btn" href="https://map.kakao.com/link/roadview/37.505331,127.030839" target="_blank" rel="noopener">외관 거리뷰 보기 ↗</a>
+        </section>
         <div class="price-box">
           <div class="price-k">금액</div>
           <div class="price-main">보증금 3,000만 / 월세 250만</div>
