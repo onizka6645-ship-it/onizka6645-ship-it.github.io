@@ -569,6 +569,10 @@
   table.cmp th, table.cmp td { border-right: 1px solid var(--border); }
   table.cmp th:last-child, table.cmp td:last-child { border-right: 0; }
   table.cmp thead th { border-bottom: 2px solid var(--brand); }
+
+  /* 비교표 홀수 줄 배경 */
+  table.cmp tbody tr:nth-child(odd) { background: rgba(43, 74, 99, 0.07); }
+  table.cmp tbody tr:nth-child(odd) td { font-weight: 600; }
 </style>
 </head>
 <body>
