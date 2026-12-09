@@ -563,6 +563,12 @@
 
   .summary-title { display: flex; align-items: center; gap: 7px; }
   .summary-title .sum-icon { flex: 0 0 auto; opacity: 0.85; }
+
+  /* 비교표 세로 구분선 */
+  table.cmp { border-collapse: collapse; }
+  table.cmp th, table.cmp td { border-right: 1px solid var(--border); }
+  table.cmp th:last-child, table.cmp td:last-child { border-right: 0; }
+  table.cmp thead th { border-bottom: 2px solid var(--brand); }
 </style>
 </head>
 <body>
