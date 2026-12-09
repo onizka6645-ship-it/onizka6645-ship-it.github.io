@@ -8,7 +8,7 @@
 <meta property="og:description" content="인방 · 월세 300만원 이하 추천 매물 4건 | 지도 · 조건 · 내부사진 한눈에 보기">
 <meta property="og:image" content="https://onizka6645-ship-it.github.io/og-cover.jpg?v=3">
 <meta property="og:url" content="https://onizka6645-ship-it.github.io/sample-a/">
-<title>원앤원 매물 브리핑 · A · 잉크 네이비 & 골드</title>
+<title>원앤원 매물 브리핑 · C · 쿨 슬레이트 · 라인</title>
 <style>
   :root {
     --bg: #f4f5f7;
@@ -633,16 +633,19 @@
   .cmp td.mono { font-variant-numeric: tabular-nums; }
 
   :root {
-    --bg: #f2f3f6; --surface: #ffffff; --surface-sub: #f2f4f7;
-    --border: #e1e4e9; --text: #1c2126; --text-sub: #5a6169; --text-muted: #8b8f94;
-    --brand: #1b2733; --accent: #6d6452; --accent-bg: #edeff2;
-    --gold: #2c3a48; --gold-bg: #e9edf1;
+    --bg: #f5f6f7; --surface: #ffffff; --surface-sub: #f7f8f9;
+    --border: #e2e4e7; --text: #1d2328; --text-sub: #5b646d; --text-muted: #8f979e;
+    --brand: #222c34; --accent: #64707a; --accent-bg: #eef0f2;
+    --gold: #64707a; --gold-bg: #eef0f2;
   }
-  .hero { background: linear-gradient(160deg, #1b2733 0%, #2c3a48 100%); }
-  .l-floor, .price-k, .spec-k { color: var(--gold); }
-  .l-card { border-top: 3px solid #1b2733; }
-  .summary-title { letter-spacing: 0.06em; }
-  .price-main { font-size: 17px; letter-spacing: -0.01em; }
+  .hero { background: #222c34; }
+  .l-card { border-radius: 3px; box-shadow: none; border: 1px solid var(--border); }
+  .l-card-head { border-bottom: 1px solid var(--border); }
+  .l-floor, .price-k, .spec-k { letter-spacing: 0.18em; color: #4d5860; }
+  .price-box { background: transparent; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 0 0 8px; }
+  .spec { border-radius: 0; background: transparent; border: 0; border-left: 2px solid #d8dbdf; padding-left: 9px; }
+  .summary-card { border-radius: 3px; }
+  .price-main { font-size: 17px; font-weight: 800; letter-spacing: -0.015em; }
   /* 비교표 세로 칸 구분선 */
   table.cmp th + th,
   table.cmp td + td { border-left: 1px solid var(--border); }
@@ -674,6 +677,15 @@
   /* 라벨 굵기 강화 */
   .l-floor, .price-k, .spec-k { font-weight: 900; color: var(--text); }
   .l-floor::before, .price-k::before, .spec-k::before { width: 6px; height: 6px; opacity: 1; }
+
+  :root { --bg: #f3f4f5; --surface: #ffffff; --surface-sub: #f4f5f6;
+    --border: #dfe2e5; --brand: #1f2226; --accent: #4a5158; --accent-bg: #edeef0; }
+  .hero { background: linear-gradient(160deg, #1f2226 0%, #2f3439 100%); }
+  .l-card { border-top: 3px solid #1f2226; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #101113; --surface: #17191c; --surface-sub: #1d2023;
+      --border: #2a2d31; --brand: #3a4046; --accent: #9aa2aa; --accent-bg: #22262a; }
+  }
 </style>
 </head>
 <body>
