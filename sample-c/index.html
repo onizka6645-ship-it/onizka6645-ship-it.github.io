@@ -826,6 +826,12 @@
   }
   .price-box .price-k { font-size: 13.5px !important; font-weight: 800 !important; letter-spacing: 0.02em !important; color: rgba(255,255,255,0.78) !important; margin-bottom: 7px !important; }
   .price-box .price-main { font-size: 16.5px !important; }
+
+  /* 라벨 앞 기호 */
+  .l-floor::before, .spec-k::before, .price-k::before {
+    content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+    background: currentColor; opacity: 0.55; margin-right: 7px; vertical-align: 0.32em;
+  }
 </style>
 </head>
 <body>
