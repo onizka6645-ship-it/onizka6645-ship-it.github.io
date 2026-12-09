@@ -900,6 +900,74 @@
   .price-wrap .price-box { background: linear-gradient(160deg, #2b4a63 0%, #1e3346 100%) !important; }
   .summary-card { background: var(--surface); border: 1px solid var(--border); box-shadow: 0 4px 18px rgba(27, 45, 65, 0.06); padding: 6px 4px 4px; }
   table.cmp thead th { color: var(--accent) !important; }
+
+  /* ==== 디자인 레이어 ==== */
+  body { background: radial-gradient(1200px 480px at 50% -160px, #dfe8f2 0%, var(--bg) 70%) !important; }
+  .wrap { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+  .hero {
+    background:
+      radial-gradient(700px 240px at 12% -40%, rgba(90, 148, 190, 0.45) 0%, rgba(90, 148, 190, 0) 65%),
+      linear-gradient(150deg, #2b4a63 0%, #1b2f40 70%, #16242f 100%) !important;
+    border-radius: 0 0 22px 22px;
+    box-shadow: 0 14px 34px rgba(21, 38, 52, 0.22);
+    padding-bottom: 26px;
+  }
+  .hero-org {
+    display: inline-block; font-size: 11.5px !important; font-weight: 700; letter-spacing: 0.06em;
+    color: #cfe2f1 !important; background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 999px; padding: 6px 12px; margin-bottom: 12px;
+  }
+  .hero h1 { font-size: 24px !important; letter-spacing: -0.03em !important; line-height: 1.28 !important; }
+  .hero-sub { color: rgba(226, 236, 245, 0.82) !important; font-size: 13.5px !important; margin-top: 9px; }
+  .hero-meta { margin-top: 14px; gap: 6px; }
+  .hero-meta > * {
+    background: rgba(255,255,255,0.12) !important; color: #eaf2f9 !important;
+    border: 1px solid rgba(255,255,255,0.16) !important; font-size: 11.5px !important; padding: 5px 10px !important;
+  }
+  .filters { padding: 16px 0 6px !important; }
+  .f-btn {
+    border: 1px solid var(--border) !important; background: var(--surface) !important;
+    color: var(--text-sub) !important; font-weight: 600 !important; padding: 8px 14px !important;
+  }
+  .f-btn.active { background: var(--brand) !important; border-color: var(--brand) !important; color: #fff !important; }
+  .summary-card { border-radius: 16px !important; padding: 14px 12px 8px !important; }
+  .summary-title {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 14px !important; letter-spacing: 0.02em !important; color: var(--text) !important;
+    padding: 0 4px; margin-bottom: 10px !important;
+  }
+  .summary-title::before { content: ""; width: 4px; height: 15px; border-radius: 2px; background: var(--brand); }
+  .l-card { border-radius: 16px !important; overflow: hidden; }
+  .l-card-head { padding: 15px 16px 13px !important; }
+  .l-top { margin-bottom: 9px !important; }
+  .l-num { padding: 4px 11px !important; border-radius: 999px !important; font-size: 11px !important; letter-spacing: 0.02em; }
+  .l-dong { color: var(--accent) !important; font-weight: 700 !important; }
+  .l-addr { color: var(--text) !important; font-size: 17.5px !important; }
+  .l-card-body { padding: 16px 16px 4px !important; }
+  .l-floor, .spec-k, .price-wrap .price-k { color: var(--text) !important; }
+  .l-floor::before, .spec-k::before, .price-wrap .price-k::before {
+    width: 6px !important; height: 6px !important; background: var(--brand) !important;
+    opacity: 1 !important; margin-right: 8px !important;
+  }
+  .map-wrap { border-radius: 13px !important; border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(27, 45, 65, 0.12); }
+  .map-chip {
+    background: rgba(23, 36, 48, 0.82) !important; color: #fff !important;
+    border-radius: 999px !important; padding: 5px 11px !important; font-weight: 600 !important;
+    backdrop-filter: blur(4px);
+  }
+  .spec-v { border-left: 3px solid var(--brand) !important; border-radius: 4px 12px 12px 4px !important; padding: 14px 15px !important; }
+  .price-wrap .price-box {
+    box-shadow: 0 10px 26px rgba(26, 46, 62, 0.28) !important;
+    border: 1px solid rgba(255,255,255,0.08) !important;
+  }
+  .price-box .price-main { font-size: 18.5px !important; }
+  .nego-tag {
+    background: #ffffff !important; color: #26455c !important; border-radius: 999px !important;
+    font-size: 10.5px !important; font-weight: 800 !important; padding: 3px 8px !important; margin-left: 4px;
+  }
+  table.cmp thead th { border-bottom: 2px solid var(--brand) !important; color: var(--brand) !important; }
+  table.cmp tbody tr:nth-child(even) { background: var(--surface-sub) !important; }
+  .num-badge span { background: var(--brand) !important; }
 </style>
 </head>
 <body>
