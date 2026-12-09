@@ -584,25 +584,25 @@
   .spec-v { font-size: 15px; font-weight: 800; }
   .cmp th { font-size: 12.5px; font-weight: 800; color: var(--text-sub); }
   /* 금액 박스 줄맞춤 */
-  .price-box {{
+  .price-box {
     display: flex;
     flex-direction: column;
     gap: 0;
     padding: 12px 13px 11px;
-  }}
-  .price-box .price-k {{
+  }
+  .price-box .price-k {
     align-self: flex-start;
     margin: 0 0 7px;
     line-height: 1;
-  }}
-  .price-box .price-main {{
+  }
+  .price-box .price-main {
     margin: 0;
     line-height: 1.28;
-  }}
-  .price-box .price-sub {{
+  }
+  .price-box .price-sub {
     margin: 5px 0 0;
     line-height: 1.35;
-  }}
+  }
   .biz-card-title { font-size: 12.5px; font-weight: 800; color: var(--accent); background: var(--accent-bg); display: inline-block; padding: 3px 9px; border-radius: 7px; margin-bottom: 8px; }
   .roadview-btn {
     display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -611,6 +611,13 @@
     background: var(--accent-bg); color: var(--accent);
     font-size: 13px; font-weight: 800; text-decoration: none;
   }
+  /* 비교표 한 줄 정렬 */
+  .summary-card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .cmp { min-width: 100%; }
+  .cmp th { white-space: nowrap; padding: 8px 6px; }
+  .cmp td { white-space: nowrap; padding: 9px 6px; font-size: 12px; }
+  .cmp td:nth-child(2) { font-size: 11.5px; letter-spacing: -0.01em; }
+  .cmp td.mono { font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
