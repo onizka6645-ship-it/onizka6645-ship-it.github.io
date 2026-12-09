@@ -686,6 +686,26 @@
     :root { --bg: #0e1210; --surface: #151a17; --surface-sub: #1b211d;
       --border: #28312c; --brand: #33473f; --accent: #9ab3a6; --accent-bg: #1f2723; }
   }
+
+  /* 비교표 새 디자인 */
+  .summary-card { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 0; }
+  table.cmp { width: 100%; border-collapse: collapse; border-spacing: 0; min-width: 100%; }
+  table.cmp thead th { text-align: left; white-space: nowrap; padding: 9px 8px 10px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: var(--text-muted);
+    border-bottom: 2px solid var(--brand); border-left: 0; background: transparent; }
+  table.cmp tbody td { text-align: left; white-space: nowrap; padding: 13px 8px;
+    font-size: 13.5px; line-height: 1.25; border-bottom: 1px solid var(--border); border-left: 0;
+    color: var(--text); }
+  table.cmp tbody tr:last-child td { border-bottom: 0; }
+  table.cmp tbody tr:nth-child(even) { background: transparent; }
+  table.cmp td.mono, table.cmp th.num, table.cmp td.num { text-align: left; font-variant-numeric: tabular-nums; }
+  table.cmp td:nth-child(2) { font-weight: 700; font-size: 13px; letter-spacing: -0.01em; }
+  table.cmp td.money { font-weight: 800; }
+  .num-badge { width: 26px; padding-right: 2px !important; }
+  .num-badge span { display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%; background: var(--brand); color: #fff;
+    font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .cmp-note { margin-top: 10px; font-size: 11.5px; color: var(--text-muted); }
 </style>
 </head>
 <body>
@@ -723,38 +743,38 @@
       </thead>
       <tbody>
         <tr>
-          <td class="mono">1번</td>
+          <td class="num-badge"><span>1</span></td>
           <td>역삼동 752-49번지 지하1층</td>
           <td class="mono">약 35평</td>
-          <td class="mono num">4,000만</td>
-          <td class="mono num">200만</td>
+          <td class="mono num money">4,000만</td>
+          <td class="mono num money">200만</td>
           <td class="mono">20만</td>
           <td class="mono">무료 1대</td>
         </tr>
         <tr>
-          <td class="mono">2번</td>
+          <td class="num-badge"><span>2</span></td>
           <td>역삼동 633-1번지 지하1층</td>
           <td class="mono">약 40평</td>
-          <td class="mono num">3,000만</td>
-          <td class="mono num">220만</td>
+          <td class="mono num money">3,000만</td>
+          <td class="mono num money">220만</td>
           <td class="mono">15만</td>
           <td class="mono">무료 1대</td>
         </tr>
         <tr>
-          <td class="mono">3번</td>
+          <td class="num-badge"><span>3</span></td>
           <td>도곡동 416-9번지 지하1층</td>
           <td class="mono">약 25평</td>
-          <td class="mono num">2,000만</td>
-          <td class="mono num">150만</td>
+          <td class="mono num money">2,000만</td>
+          <td class="mono num money">150만</td>
           <td class="mono">30만</td>
           <td class="mono">무료 1대</td>
         </tr>
         <tr>
-          <td class="mono">4번</td>
+          <td class="num-badge"><span>4</span></td>
           <td>역삼동 613-22번지 지하2층</td>
           <td class="mono">약 40평</td>
-          <td class="mono num">3,000만</td>
-          <td class="mono num">250만</td>
+          <td class="mono num money">3,000만</td>
+          <td class="mono num money">250만</td>
           <td class="mono">30만</td>
           <td class="mono">무료 1대</td>
         </tr>
