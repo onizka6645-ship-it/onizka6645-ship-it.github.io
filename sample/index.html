@@ -738,6 +738,15 @@
   table.cmp tbody td { font-size: 12.5px; padding: 11px 8px; }
   table.cmp tbody td:nth-child(2) { font-size: 12.5px; }
   .num-badge span { width: 20px; height: 20px; font-size: 10.5px; }
+
+  /* 표 가로줄 또렷하게 */
+  table.cmp thead th { border-bottom: 2px solid var(--text) !important; }
+  table.cmp tbody td { border-bottom: 1px solid rgba(34, 44, 52, 0.16) !important; }
+  table.cmp tbody tr:last-child td { border-bottom: 1px solid rgba(34, 44, 52, 0.16) !important; }
+  @media (prefers-color-scheme: dark) {
+    table.cmp thead th { border-bottom-color: #eef1f4 !important; }
+    table.cmp tbody td { border-bottom: 1px solid rgba(226, 233, 240, 0.18) !important; }
+  }
 </style>
 </head>
 <body>
