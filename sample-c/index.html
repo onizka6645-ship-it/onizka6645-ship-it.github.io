@@ -853,6 +853,23 @@
   .map-wrap img { height: 176px !important; }
   .roadview-btn { padding: 9px 15px !important; font-size: 12.5px !important; }
   .l-card-body { gap: 18px !important; }
+
+  /* 색감 더하기 */
+  :root {
+    --bg: #e9eef4; --surface: #ffffff; --surface-sub: #eef3f9;
+    --border: #d5dde7; --text: #18212a; --text-sub: #4b5866; --text-muted: #7b8794;
+    --brand: #274a63; --accent: #3f6a8a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d1219; --surface: #161d26; --surface-sub: #1d2733; --border: #2b3846; --brand: #3a5a73; }
+  }
+  .l-card { background: var(--surface); border-color: var(--border); box-shadow: 0 4px 18px rgba(27, 45, 65, 0.06); }
+  .l-card-head { background: linear-gradient(180deg, #f2f6fa 0%, #ffffff 100%); border-bottom: 1px solid var(--border); }
+  .l-num { background: var(--brand) !important; color: #ffffff !important; }
+  .spec-v { background: var(--surface-sub) !important; border-color: var(--border) !important; color: var(--text) !important; }
+  .price-wrap .price-box { background: linear-gradient(160deg, #2b4a63 0%, #1e3346 100%) !important; }
+  .summary-card { background: var(--surface); border: 1px solid var(--border); box-shadow: 0 4px 18px rgba(27, 45, 65, 0.06); padding: 6px 4px 4px; }
+  table.cmp thead th { color: var(--accent) !important; }
 </style>
 </head>
 <body>
