@@ -832,6 +832,14 @@
     content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
     background: currentColor; opacity: 0.55; margin-right: 7px; vertical-align: 0.32em;
   }
+
+  /* 금액 제목도 박스 밖으로 */
+  .price-wrap { display: block; }
+  .price-wrap .price-k { font-size: 15px !important; font-weight: 800 !important; letter-spacing: 0 !important; color: var(--text) !important; margin: 0 0 9px !important; }
+  .price-wrap .price-k::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.55; margin-right: 7px; vertical-align: 0.32em; }
+  .price-wrap .price-box { margin: 0; }
+  .price-box .price-main { color: #fff !important; }
+  .price-box .price-sub { color: rgba(255,255,255,0.66) !important; }
 </style>
 </head>
 <body>
@@ -937,10 +945,12 @@
             <div class="spec-k">주차</div>
             <div class="spec-v">무료주차 1대</div>
           </div>
-        </div><div class="price-box">
+        </div><div class="price-wrap">
           <div class="price-k">금액</div>
-          <div class="price-main">보증금 4,000만 / 월세 200만 <span class="nego-tag">조율가능</span></div>
-          <div class="price-sub">관리비 20만 (월 고정 합계 220만)</div>
+          <div class="price-box">
+            <div class="price-main">보증금 4,000만 / 월세 200만 <span class="nego-tag">조율가능</span></div>
+            <div class="price-sub">관리비 20만 (월 고정 합계 220만)</div>
+          </div>
         </div>
         
       </div>
@@ -978,10 +988,12 @@
             <div class="spec-k">주차</div>
             <div class="spec-v">무료주차 1대</div>
           </div>
-        </div><div class="price-box">
+        </div><div class="price-wrap">
           <div class="price-k">금액</div>
-          <div class="price-main">보증금 3,000만 / 월세 220만</div>
-          <div class="price-sub">관리비 15만 (월 고정 합계 235만)</div>
+          <div class="price-box">
+            <div class="price-main">보증금 3,000만 / 월세 220만</div>
+            <div class="price-sub">관리비 15만 (월 고정 합계 235만)</div>
+          </div>
         </div>
         
       </div>
@@ -1019,10 +1031,12 @@
             <div class="spec-k">주차</div>
             <div class="spec-v">무료주차 1대</div>
           </div>
-        </div><div class="price-box">
+        </div><div class="price-wrap">
           <div class="price-k">금액</div>
-          <div class="price-main">보증금 2,000만 / 월세 150만</div>
-          <div class="price-sub">관리비 30만 (월 고정 합계 180만)</div>
+          <div class="price-box">
+            <div class="price-main">보증금 2,000만 / 월세 150만</div>
+            <div class="price-sub">관리비 30만 (월 고정 합계 180만)</div>
+          </div>
         </div>
         
       </div>
@@ -1060,10 +1074,12 @@
             <div class="spec-k">주차</div>
             <div class="spec-v">무료주차 1대</div>
           </div>
-        </div><div class="price-box">
+        </div><div class="price-wrap">
           <div class="price-k">금액</div>
-          <div class="price-main">보증금 3,000만 / 월세 250만</div>
-          <div class="price-sub">관리비 30만 (월 고정 합계 280만)</div>
+          <div class="price-box">
+            <div class="price-main">보증금 3,000만 / 월세 250만</div>
+            <div class="price-sub">관리비 30만 (월 고정 합계 280만)</div>
+          </div>
         </div>
         
       </div>
