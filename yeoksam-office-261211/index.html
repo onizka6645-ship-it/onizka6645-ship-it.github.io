@@ -332,7 +332,6 @@
   </section>
 
   <div class="sort-bar" id="sort-bar">
-    <button type="button" class="sort-btn active" data-sort="idx">기본순</button>
     <button type="button" class="sort-btn" data-sort="area">큰 면적순</button>
     <button type="button" class="sort-btn" data-sort="deposit">보증금 낮은순</button>
     <button type="button" class="sort-btn" data-sort="rent">월세 낮은순</button>
@@ -429,9 +428,10 @@
   if (!bar || !grid) return;
   bar.querySelectorAll('.sort-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      const wasActive = btn.classList.contains('active');
       bar.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const key = btn.dataset.sort;
+      const key = wasActive ? 'idx' : btn.dataset.sort;
+      if (!wasActive) btn.classList.add('active');
       const cards = Array.from(grid.children);
       cards.sort((a, b) => {
         const va = parseFloat(a.dataset[key] || '0');
