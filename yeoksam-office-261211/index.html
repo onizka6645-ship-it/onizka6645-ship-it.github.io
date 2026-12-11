@@ -206,25 +206,35 @@
     display: flex;
     align-items: baseline;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 4px 10px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 6px;
     background: #f0f7ff;
     border: 1px solid #dbeafe;
     border-radius: 10px;
-    padding: 8px 11px;
+    padding: 7px 8px;
     margin-bottom: 10px;
     text-align: center;
+    overflow: hidden;
   }
   .p-price-one-line .p-price-big {
-    font-size: 23px;
+    font-size: clamp(16.5px, 4.7vw, 22px);
     font-weight: 900;
+    letter-spacing: -0.03em;
     margin-bottom: 0;
   }
   .p-price-one-line .p-price-sub {
-    font-size: 14.5px;
+    font-size: clamp(11.5px, 3.25vw, 14px);
     color: var(--ink);
     font-weight: 800;
+    letter-spacing: -0.04em;
     margin: 0;
+  }
+  @media (min-width: 520px) {
+    .p-price-one-line { gap: 10px; padding: 8px 12px; }
+    .p-price-one-line .p-price-big { font-size: 23px; }
+    .p-price-one-line .p-price-sub { font-size: 14.5px; letter-spacing: -0.02em; }
+  }
   }
   .p-metrics {
     display: grid;
