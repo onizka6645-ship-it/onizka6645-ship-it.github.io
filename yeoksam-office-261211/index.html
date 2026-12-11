@@ -86,14 +86,29 @@
     text-decoration: none;
     white-space: nowrap;
   }
-  .top-bar h1 {
-    font-size: 24px;
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    line-height: 1.25;
+  .top-bar-eyebrow {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .top-bar-title-wrap {
     border-left: 4.5px solid var(--blue);
-    padding-left: 11px;
-    margin: 0 0 6px;
+    padding-left: 12px;
+    margin: 6px 0 10px;
+  }
+  .top-bar h1 {
+    font-size: clamp(26px, 6.4vw, 31px);
+    font-weight: 900;
+    letter-spacing: -0.045em;
+    line-height: 1.2;
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
   }
   .top-desc {
     display: block;
@@ -369,7 +384,10 @@
 <div class="wrap">
   <div class="top-bar">
     <div class="org-name" style="margin-bottom:8px;"><img class="org-logo" src="logo-oneandone.png" alt="ONE&amp;ONE"><span>(주)원앤원부동산중개법인</span></div>
-    <h1>40~50평대 사무실 추천!</h1>
+    <div class="top-bar-title-wrap">
+      <div class="top-bar-eyebrow">CUSTOM BRIEFING</div>
+      <h1>40~50평대 사무실 추천!</h1>
+    </div>
     <p class="top-desc">핵심 조건 비교 후 매물사진 보기로 실제 컨디션을 확인하세요.</p>
   </div>
 
