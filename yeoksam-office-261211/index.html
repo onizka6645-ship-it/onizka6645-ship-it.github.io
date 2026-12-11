@@ -39,20 +39,23 @@
   .top-bar {
     padding: 8px 4px 14px;
   }
+  .org-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink2);
+    letter-spacing: -0.02em;
+    margin-bottom: 3px;
+  }
   .org-line {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 8px;
     flex-wrap: wrap;
-    gap: 6px;
-    font-size: 12.5px;
-    font-weight: 800;
+    font-size: 13px;
+    font-weight: 700;
     color: var(--ink2);
-    letter-spacing: -0.03em;
-    margin-bottom: 6px;
-  }
-  @media (min-width: 520px) {
-    .org-line { font-size: 14.5px; letter-spacing: -0.02em; }
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
   }
   .org-call {
     flex-shrink: 0;
@@ -328,8 +331,9 @@
 <body>
 <div class="wrap">
   <div class="top-bar">
+    <div class="org-name">(주)원앤원부동산중개법인</div>
     <div class="org-line">
-      <span>(주)원앤원부동산중개법인 · 담당자 심성하 팀장</span>
+      <span>담당자 심성하 팀장</span>
       <a class="org-call" href="tel:01030009446" aria-label="전화 걸기">📞 010-3000-9446</a>
     </div>
     <h1>40~50평대 사무실 추천!</h1>
