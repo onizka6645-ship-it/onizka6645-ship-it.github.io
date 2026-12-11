@@ -40,11 +40,21 @@
     padding: 8px 4px 14px;
   }
   .org-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
     font-size: 16.5px;
     font-weight: 800;
     color: var(--ink);
     letter-spacing: -0.02em;
     margin-bottom: 3px;
+  }
+  .org-logo {
+    height: 15px;
+    width: auto;
+    display: block;
+    flex-shrink: 0;
   }
   .org-line {
     display: flex;
@@ -341,7 +351,7 @@
 <body>
 <div class="wrap">
   <div class="top-bar">
-    <div class="org-name">(주)원앤원부동산중개법인</div>
+    <div class="org-name"><img class="org-logo" src="logo-oneandone.png" alt="ONE&amp;ONE"><span>(주)원앤원부동산중개법인</span></div>
     <div class="org-line">
       <span>담당자 심성하 팀장</span>
       <a class="org-call" href="tel:01030009446" aria-label="전화 걸기">p. 010-3000-9446</a>
