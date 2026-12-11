@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>역삼동 669-17 · 2층 사무실 · 원앤원부동산</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="역삼동 30~40평대 사무실추천!">
+<meta property="og:description" content="역삼동 669-17 · 2층 · 월세 500만 / 보증금 5,000만 / 관리비 50만">
+<meta property="og:image" content="og-cover.jpg">
+<meta property="og:url" content="https://onizka6645-ship-it.github.io/yeoksam-669-17/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --sub: #f7f9fc;
+    --line: #e6ebf2;
+    --ink: #191f28;
+    --ink2: #4e5968;
+    --muted: #8b95a1;
+    --blue: #3182f6;
+    --blue-bg: #e8f3ff;
+    --navy: #14284b;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.45;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 14px 14px 28px; }
+
+  /* Minimal Top Header */
+  .top-bar {
+    padding: 8px 4px 14px;
+  }
+  .org-line {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink2);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .top-bar h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 6px;
+  }
+  .top-desc {
+    font-size: 13.5px;
+    color: var(--ink2);
+    margin: 0;
+  }
+
+  /* Property Card: Price-First + Side-by-Side Map & Spec */
+  .p-card {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 18px 16px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .p-price-big {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .p-price-big span { color: var(--blue); }
+  .p-price-sub {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink2);
+    margin-top: 2px;
+  }
+  .p-num-chip {
+    flex-shrink: 0;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--blue);
+    background: var(--blue-bg);
+    padding: 4px 9px;
+    border-radius: 8px;
+  }
+
+  /* Clean Proptech Visual Pair (Photo + Map) */
+  .p-visuals {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 520px) {
+    .p-visuals {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+  }
+  .v-box {
+    position: relative;
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--sub);
+    aspect-ratio: 16 / 9;
+  }
+  .v-box.v-photo { aspect-ratio: 4 / 3; }
+  @media (min-width: 520px) {
+    .p-visuals { align-items: stretch; }
+    .v-box.v-photo, .v-box.v-map { aspect-ratio: 4 / 3; }
+  }
+  .v-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .v-badge-bl {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    background: rgba(25, 31, 40, 0.8);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 8px;
+  }
+  .p-addr-inline {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .p-addr-inline .p-num-chip {
+    font-size: 14px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 10px;
+  }
+  .p-price-one-line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin-bottom: 12px;
+  }
+  .p-price-one-line .p-price-big {
+    font-size: 21px;
+    margin-bottom: 0;
+  }
+  .p-price-one-line .p-price-sub {
+    font-size: 13px;
+    color: var(--ink2);
+    font-weight: 600;
+    margin: 0;
+  }
+  .p-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--sub);
+    border-radius: 11px;
+    padding: 9px 6px;
+    margin-bottom: 12px;
+    text-align: center;
+    row-gap: 8px;
+  }
+  .p-metric-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-right: 1px solid var(--line);
+  }
+  .p-metric-item:nth-child(3n), .p-metric-item:last-child { border-right: none; }
+  .p-metric-sub {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+  .p-metric-sub .p-metric-item:last-child { border-right: none; }
+  .p-metric-item span { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .p-metric-item strong { font-size: 13px; color: var(--ink); font-weight: 800; }
+  .p-metric-item .p-metric-note { font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: -0.01em; }
+
+  /* CTA Bar */
+  .p-cta {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 8px;
+  }
+  .cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 12px 10px;
+    border-radius: 13px;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+  .cta-road { background: #f2f4f6; color: var(--ink2); }
+  .cta-photo { background: var(--blue); color: #ffffff; }
+
+  .card-footer {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 14px;
+    text-align: center;
+    margin-top: 6px;
+  }
+  .card-footer img { max-width: 100%; border-radius: 10px; display: block; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <div class="org-line">(주)원앤원부동산중개법인 · 담당 심성하</div>
+    <h1>역삼동 30~40평대 사무실추천!</h1>
+  </div>
+
+  <div id="list-grid">
+    <article class="p-card" id="item-1">
+      <div class="p-addr-inline">
+        <span class="p-num-chip">추천 1</span>
+        <span>강남구 역삼동 669-17번지 <span class="p-floor-inline">· 2층</span></span>
+      </div>
+
+      <div class="p-visuals">
+        <a class="v-box v-photo" href="https://new.land.naver.com/offices?ms=2AJnUS,3zk3mE,18&amp;a=SG:SMS:GJCG:APTHGJ:GM:TJ&amp;b=B2&amp;e=RETAIL&amp;u=UPPERFLOOR&amp;articleNo=2665602037" target="_blank" rel="noopener">
+          <img src="photo1.jpg" alt="역삼동 669-17 2층 사무실 내부">
+          <span class="v-badge-bl">대표 사진</span>
+        </a>
+        <a class="v-box v-map" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%97%AD%EC%82%BC%EB%8F%99%20669-17" target="_blank" rel="noopener">
+          <img src="map1.jpg" alt="역삼동 669-17 지도">
+          <span class="v-badge-bl">📍 네이버 지도 ↗</span>
+        </a>
+      </div>
+
+      <div class="p-price-one-line">
+        <div class="p-price-big">월세 <span>500만</span></div>
+        <div class="p-price-sub">· 보증금 5,000만 · 관리비 50만</div>
+      </div>
+
+      <div class="p-metrics">
+        <div class="p-metric-item"><span>계약면적</span><strong>약 60평</strong><span class="p-metric-note">198.35㎡</span></div>
+        <div class="p-metric-item"><span>전용면적</span><strong>약 50평</strong><span class="p-metric-note">165.29㎡</span></div>
+        <div class="p-metric-item"><span>주차조건</span><strong>문의</strong></div>
+        <div class="p-metric-sub">
+          <div class="p-metric-item"><span>층수 (해당/전체)</span><strong>2층 / 총 6층</strong></div>
+          <div class="p-metric-item"><span>화장실</span><strong>외부 남녀분리</strong></div>
+          <div class="p-metric-item"><span>승강기</span><strong>EV 있음</strong></div>
+        </div>
+      </div>
+
+      <div class="p-cta">
+        <a class="cta-btn cta-road" href="https://map.kakao.com/link/roadview/37.5026441848139,127.037374949175" target="_blank" rel="noopener">거리뷰 ↗</a>
+        <a class="cta-btn cta-photo" href="https://new.land.naver.com/offices?ms=2AJnUS,3zk3mE,18&amp;a=SG:SMS:GJCG:APTHGJ:GM:TJ&amp;b=B2&amp;e=RETAIL&amp;u=UPPERFLOOR&amp;articleNo=2665602037" target="_blank" rel="noopener">📷 매물사진 보기 ↗</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="card-footer">
+    <img src="card.jpg" alt="심성하 팀장 명함">
+  </div>
+</div>
+</body>
+</html>
