@@ -43,24 +43,28 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    font-size: 14.5px;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12.5px;
     font-weight: 800;
     color: var(--ink2);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     margin-bottom: 6px;
+  }
+  @media (min-width: 520px) {
+    .org-line { font-size: 14.5px; letter-spacing: -0.02em; }
   }
   .org-call {
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    gap: 3px;
+    gap: 2px;
     background: #ebeff4;
     color: var(--ink2);
     border: 1px solid var(--line);
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
-    padding: 3px 8px;
+    padding: 3px 7px;
     border-radius: 999px;
     text-decoration: none;
     white-space: nowrap;
