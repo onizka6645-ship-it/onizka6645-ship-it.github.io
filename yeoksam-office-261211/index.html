@@ -61,57 +61,61 @@
   /* Property Card: Price-First + Side-by-Side Map & Spec */
   .p-card {
     background: var(--surface);
-    border-radius: 20px;
-    padding: 18px 16px 16px;
+    border-radius: 18px;
+    padding: 13px 13px 12px;
     margin-bottom: 12px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   }
+  @media (min-width: 520px) {
+    .p-card { padding: 18px 16px 16px; border-radius: 20px; }
+  }
   .p-price-big {
-    font-size: 20px;
+    font-size: 18.5px;
     font-weight: 800;
     letter-spacing: -0.03em;
     color: var(--ink);
   }
   .p-price-big span { color: var(--blue); }
   .p-price-sub {
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--ink2);
     margin-top: 2px;
   }
   .p-num-chip {
     flex-shrink: 0;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 800;
     color: var(--blue);
     background: var(--blue-bg);
-    padding: 4px 9px;
-    border-radius: 8px;
+    padding: 3px 8px;
+    border-radius: 7px;
   }
 
   /* Clean Proptech Visual Pair (Photo + Map) */
   .p-visuals {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 7px;
+    margin-bottom: 10px;
   }
   @media (min-width: 520px) {
     .p-visuals {
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      margin-bottom: 14px;
     }
   }
   .v-box {
     position: relative;
     display: block;
-    border-radius: 12px;
+    border-radius: 11px;
     overflow: hidden;
     border: 1px solid var(--line);
     background: var(--sub);
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 2 / 1;
   }
-  .v-box.v-photo { aspect-ratio: 4 / 3; }
+  .v-box.v-photo { aspect-ratio: 16 / 10; }
   @media (min-width: 520px) {
     .p-visuals { align-items: stretch; }
     .v-box.v-photo, .v-box.v-map { aspect-ratio: 4 / 3; }
@@ -208,9 +212,9 @@
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    padding: 12px 10px;
-    border-radius: 13px;
-    font-size: 13.5px;
+    padding: 10px 10px;
+    border-radius: 12px;
+    font-size: 13px;
     font-weight: 800;
   }
   .cta-road { background: #f2f4f6; color: var(--ink2); }
