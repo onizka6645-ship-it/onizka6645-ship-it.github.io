@@ -220,14 +220,53 @@
   .cta-road { background: #f2f4f6; color: var(--ink2); }
   .cta-photo { background: var(--blue); color: #ffffff; }
 
-  .card-banner {
+  /* Slim Manager Bar at Very Top + Expandable Card */
+  .mgr-bar {
     background: var(--surface);
-    border-radius: 18px;
-    padding: 12px;
-    margin-bottom: 14px;
+    border-radius: 14px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   }
-  .card-banner img { width: 100%; height: auto; display: block; border-radius: 0; }
+  .mgr-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .mgr-thumb {
+    width: 72px;
+    height: 40px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .mgr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .mgr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 7px 11px;
+    border-radius: 9px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .mgr-call { background: var(--blue-bg); color: var(--blue); }
+  .mgr-toggle { background: #f2f4f6; color: var(--ink2); }
+  .mgr-expand {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .mgr-expand.open { display: block; }
+  .mgr-expand img { width: 100%; height: auto; display: block; border-radius: 0; }
 
   /* Quick Compare Strip */
   .strip-box {
@@ -313,14 +352,23 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="mgr-bar">
+    <div class="mgr-row">
+      <img class="mgr-thumb" src="card.jpg" alt="명함 썸네일" onclick="document.getElementById('mgr-card-exp').classList.toggle('open')">
+      <div class="mgr-actions">
+        <a class="mgr-btn mgr-call" href="tel:01030009446">📞 전화</a>
+        <button type="button" class="mgr-btn mgr-toggle" onclick="const el=document.getElementById('mgr-card-exp'); el.classList.toggle('open'); this.textContent = el.classList.contains('open') ? '명함 ▴' : '명함 ▾';">명함 ▾</button>
+      </div>
+    </div>
+    <div class="mgr-expand" id="mgr-card-exp">
+      <img src="card.jpg" alt="(주)원앤원부동산중개법인 명함">
+    </div>
+  </div>
+
   <div class="top-bar">
     <div class="org-line">(주)원앤원부동산중개법인 · 담당자 심성하 팀장</div>
     <h1>40~50평대 사무실 추천!</h1>
     <p class="top-desc">핵심 조건 비교 후 매물사진 보기로 실제 컨디션을 확인하세요.</p>
-  </div>
-
-  <div class="card-banner">
-    <img src="card.jpg" alt="(주)원앤원부동산중개법인 심성하 팀장 명함">
   </div>
 
   <section class="strip-box" aria-label="빠른 비교">
