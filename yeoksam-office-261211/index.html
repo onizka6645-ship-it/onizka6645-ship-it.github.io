@@ -228,19 +228,21 @@
 
   /* CTA Bar */
   .p-cta {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 7px;
   }
   .cta-btn {
+    width: 118px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    padding: 8px 10px;
-    border-radius: 10px;
-    font-size: 12.5px;
+    padding: 7px 0;
+    border-radius: 9px;
+    font-size: 12px;
     font-weight: 800;
+    white-space: nowrap;
   }
   .cta-road { background: #f2f4f6; color: var(--ink2); }
   .cta-photo { background: #ef4444; color: #ffffff; }
