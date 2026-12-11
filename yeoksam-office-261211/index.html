@@ -131,6 +131,19 @@
     margin-bottom: 14px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
   }
+  .p-card + .p-card {
+    position: relative;
+    margin-top: 26px;
+  }
+  .p-card + .p-card::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 6px;
+    right: 6px;
+    height: 1.5px;
+    background: #cbd5e1;
+  }
   @media (min-width: 520px) {
     .p-card { padding: 18px 16px 16px; border-radius: 20px; }
   }
