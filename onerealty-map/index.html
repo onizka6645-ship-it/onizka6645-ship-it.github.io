@@ -188,12 +188,12 @@ body.sheet-open .fabs{bottom:calc(var(--sheet-h) + 14px)}
 .sheet-scroll{overflow:auto;padding:4px 18px 14px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .sh-head{display:flex;align-items:flex-start;gap:10px}
 .sh-title{flex:1;min-width:0}
-.sh-core{font-size:20px;font-weight:800;letter-spacing:-.6px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sh-core{font-size:20px;font-weight:800;letter-spacing:-.6px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.25}
 .pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;letter-spacing:-.1px}
 .pill.임대인{background:var(--blue-soft);color:var(--blue-dark)}
 .pill.관리인{background:var(--green-soft);color:#08874c}
 .pill.both{background:var(--purple-soft);color:#6b28d9}
-.sh-bname{font-size:14px;font-weight:700;color:#2b3440;margin-top:3px;letter-spacing:-.2px}
+.sh-bname{font-size:14px;font-weight:700;color:#2b3440;margin-top:3px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sh-addr{font-size:12.5px;color:var(--sub);margin-top:4px;display:flex;align-items:center;gap:5px;letter-spacing:-.2px}
 .sh-addr .cp{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:#f2f4f7;color:#6b7684;flex:none}
 .sh-addr .cp:active{background:#e5e8eb}
@@ -201,7 +201,7 @@ body.sheet-open .fabs{bottom:calc(var(--sheet-h) + 14px)}
 .contacts{margin-top:14px;display:flex;flex-direction:column;gap:9px}
 .ct{background:#f7f8fa;border-radius:15px;padding:12px 13px}
 .ct-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ct-note{font-size:12px;color:#6b7684;font-weight:600}
+.ct-note{font-size:12px;color:#6b7684;font-weight:600;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ct-reg{font-size:11px;color:#a9b1ba;margin-left:auto}
 .phones{margin-top:7px;display:flex;flex-direction:column;gap:7px}
 .ph{display:flex;align-items:center;gap:8px}
@@ -665,6 +665,9 @@ function runSearch(v){
     if (dongFilter !== '전체' && b.dong !== dongFilter) return false;
     if (roleFilter !== '전체' && !(b.kind === roleFilter || b.kind === 'both')) return false;
     if (normalize(b.core).includes(nq) || normalize(b.addr).includes(nq) || normalize(b.bname).includes(nq)) return true;
+    for (const c of b.contacts) {
+      if (nq.length >= 2 && (normalize(c.note).includes(nq) || normalize(c.memo).includes(nq))) return true;
+    }
     if (digits.length >= 2) {
       for (const c of b.contacts) {
         for (const p of c.phones) if (p.number.replace(/[^0-9]/g,'').includes(digits)) return true;
