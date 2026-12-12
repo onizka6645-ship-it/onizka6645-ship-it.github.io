@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#f2f4f7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="건물 연락처 지도">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <title>건물 연락처 지도</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -253,18 +256,17 @@ body.sheet-open .fabs{bottom:calc(var(--sheet-h) + 14px)}
 <div id="lock">
   <div class="lock-card">
     <div class="brand">
-      <div class="brand-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>
-        </svg>
+      <div class="brand-mark" style="background:none;box-shadow:none;padding:0;">
+        <img src="icon.png" alt="지도 아이콘" style="width:100%;height:100%;border-radius:16px;display:block;">
       </div>
       <h1>건물 연락처 지도</h1>
       <p>임대인·관리인 연락처 지도</p>
     </div>
 
-    <div class="pw-field" id="pwField">
+    <div class="pw-field" id="pwField" style="position:relative;display:flex;align-items:center;">
       <input id="pw" type="password" inputmode="text" autocomplete="current-password"
-             placeholder="비밀번호 입력" aria-label="비밀번호" enterkeyhint="go">
+             placeholder="비밀번호 입력" aria-label="비밀번호" enterkeyhint="go" style="padding-right:42px;">
+      <button type="button" id="pwEye" aria-label="비밀번호 보기" style="position:absolute;right:8px;background:none;border:0;font-size:16px;padding:6px;cursor:pointer;opacity:.65;">👁️</button>
     </div>
     <div class="pw-msg" id="pwMsg"></div>
 
@@ -433,6 +435,11 @@ async function tryUnlock(){
   }
 }
 $('#btnOpen').addEventListener('click', tryUnlock);
+$('#pwEye').addEventListener('click', () => {
+  const show = pwInput.type === 'password';
+  pwInput.type = show ? 'text' : 'password';
+  $('#pwEye').style.opacity = show ? '1' : '.65';
+});
 pwInput.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
 pwInput.addEventListener('input', () => {
   $('#pwMsg').textContent = '';
