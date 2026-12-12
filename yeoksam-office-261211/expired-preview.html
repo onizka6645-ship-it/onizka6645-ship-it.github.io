@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>열람 기간이 만료된 브리핑 · 원앤원부동산</title>
+<style>
+  :root {
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --sub: #f7f9fc;
+    --line: #e6ebf2;
+    --ink: #191f28;
+    --ink2: #4e5968;
+    --muted: #8b95a1;
+    --blue: #3182f6;
+    --blue-bg: #e8f3ff;
+    --navy: #14284b;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.5;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 20px 16px 36px; }
+  .top-bar { padding: 6px 4px 16px; text-align: center; }
+  .org-name {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    font-size: 16px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em;
+  }
+  .org-logo { height: 15px; width: auto; display: block; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+  }
+  .badge-exp {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--blue-bg); color: var(--blue);
+    font-size: 12.5px; font-weight: 800;
+    padding: 5px 12px; border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 20px; font-weight: 900; color: var(--ink);
+    letter-spacing: -0.03em; line-height: 1.35;
+  }
+  .desc {
+    margin: 0 0 20px;
+    font-size: 14px; color: var(--ink2); line-height: 1.6;
+    word-break: keep-all;
+  }
+  .info-box {
+    background: var(--sub);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    font-size: 13px; color: var(--ink2);
+    text-align: left;
+  }
+  .info-row { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
+  .info-row strong { color: var(--ink); font-weight: 700; }
+  .btn-call {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 14px 16px;
+    background: var(--navy); color: #fff;
+    border-radius: 12px; text-decoration: none;
+    font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
+    box-shadow: 0 4px 12px rgba(20, 40, 75, 0.18);
+  }
+  .card-wrap {
+    margin: 20px auto 4px;
+    max-width: 320px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    background: #fff;
+  }
+  .card-wrap img { width: 100%; height: auto; display: block; }
+  .foot {
+    margin-top: 16px;
+    font-size: 11.5px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <div class="org-name">
+      <img class="org-logo" src="logo-oneandone.png" alt="ONE&ONE">
+      <span>(주)원앤원부동산중개법인</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="badge-exp">⏳ 열람 기간 만료</div>
+    <h1>유효기한이 지난<br>매물 브리핑입니다</h1>
+    <p class="desc">
+      상가·사무실 매물은 계약 진행과 조건 변동이 빨라,<br>
+      브리핑 자료는 발행일로부터 <strong>10일간</strong>만 제공됩니다.<br>
+      최신 잔여 호실과 조건 확인이 필요하시면<br>
+      담당자에게 편하게 연락 주세요.
+    </p>
+
+    <div class="info-box">
+      <div class="info-row"><span>발행일</span><strong>2026.12.13</strong></div>
+      <div class="info-row"><span>열람 만료일</span><strong>2026.12.23 (10일간)</strong></div>
+      <div class="info-row"><span>담당자</span><strong>심성하 팀장</strong></div>
+    </div>
+
+    <a class="btn-call" href="tel:01030009446">📞 담당자에게 바로 전화하기 · 010-3000-9446</a>
+
+    <div class="card-wrap">
+      <img src="card.jpg" alt="원앤원부동산 심성하 팀장 명함">
+    </div>
+  </div>
+
+  <div class="foot">(주)원앤원부동산중개법인 · 서울특별시 강남구 역삼동 · 담당자 심성하 팀장</div>
+</div>
+</body>
+</html>
