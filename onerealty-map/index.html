@@ -546,9 +546,11 @@ function renderCount(n){
   const total = ALL ? ALL.buildings.length : 0;
   const contacts = ALL ? ALL.contacts_total : 0;
   const shown = n === undefined ? total : n;
-  $('#countLine').innerHTML = shown === total
+  const bd = (ALL.built || '').slice(5, 10).replace('-', '/');
+  const stamp = bd ? ` · ${bd} 기준` : '';
+  $('#countLine').innerHTML = (shown === total
     ? `건물 <b>${won(total)}</b> · 연락처 <b>${won(contacts)}</b>곳`
-    : `표시 <b>${won(shown)}</b> / ${won(total)} 건물`;
+    : `표시 <b>${won(shown)}</b> / ${won(total)} 건물`) + stamp;
 }
 
 /* ---------- 필터 칩 ---------- */
