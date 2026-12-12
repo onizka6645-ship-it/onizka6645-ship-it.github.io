@@ -563,6 +563,7 @@ function buildDistChips(){
     [...el.children].forEach(c => c.classList.toggle('on', c === b));
     buildDongChips();
     applyFilter();
+    positionResultsPanel();
   });
   buildDongChips();
 }
@@ -586,6 +587,7 @@ function buildDongChips(){
     dongFilter = b.dataset.dong;
     [...el.children].forEach(c => c.classList.toggle('on', c === b));
     applyFilter();
+    positionResultsPanel();
     if (dongFilter !== '전체') {
       const first = ALL.buildings.find(x => x.dong === dongFilter && (distFilter === '전체' || x.district === distFilter));
       if (first) { map.setLevel(5); map.panTo(new kakao.maps.LatLng(first.lat, first.lng)); }
@@ -672,6 +674,7 @@ function runSearch(v){
   renderResults(v);
 }
 function renderResults(v){
+  positionResultsPanel();
   const box = $('#results');
   if (!searchRows.length) {
     box.innerHTML = `<div class="res-empty">‘${esc(v)}’ 검색 결과가 없습니다.<br>주소·건물명·번호 뒷자리로 찾아보세요.</div>`;
@@ -757,13 +760,19 @@ function openSheet(b, pan){
   if (pan) {
     const pos = new kakao.maps.LatLng(b.lat, b.lng);
     if (map.getLevel() > 4) map.setLevel(4);
-    map.panTo(pos);
-    setTimeout(() => {
-      const h = $('#sheet').getBoundingClientRect().height;
-      map.panBy(0, -Math.round(h * 0.42));
-    }, 260);
+    setTimeout(() => centerPinWithSheet(pos, $('#sheet').getBoundingClientRect().height), 40);
   }
 }
+function centerPinWithSheet(pos, sheetH){
+  // 시트에 가려지지 않도록 핀을 '시트 위 영역'의 세로 가운데로 옮긴다.
+  const proj = map.getProjection();
+  const cp = proj.containerPointFromCoords(pos);
+  const rect = $('#map').getBoundingClientRect();
+  const wantY = Math.max(150, Math.round((rect.height - sheetH) / 2));
+  const target = proj.coordsFromContainerPoint(new kakao.maps.Point(rect.width / 2, rect.height / 2 + (cp.y - wantY)));
+  map.panTo(target);
+}
+
 function measureSheet(){
   requestAnimationFrame(() => {
     const h = $('#sheet').getBoundingClientRect().height;
