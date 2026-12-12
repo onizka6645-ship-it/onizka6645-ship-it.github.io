@@ -463,13 +463,16 @@ $('#keypad').addEventListener('click', e => {
 })();
 
 /* ---------- 카카오맵 ---------- */
-function pinSvg(color){
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="34" viewBox="0 0 26 34">
+function pinSvg(color, scale){
+  scale = scale || 1;
+  const w = Math.round(26*scale), h = Math.round(34*scale);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 26 34">
     <path d="M13 33.2C13 33.2 25 21.6 25 13A12 12 0 1 0 1 13c0 8.6 12 20.2 12 20.2z" fill="${color}" stroke="#fff" stroke-width="2"/>
     <circle cx="13" cy="12.6" r="4.1" fill="#fff"/></svg>`;
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
 const PIN_IMG = { '임대인':null, '관리인':null, 'both':null };
+const PIN_SEL = { '임대인':null, '관리인':null, 'both':null };
 
 function start(){
   const kakaoReady = () => new Promise(res => kakao.maps.load(res));
@@ -477,6 +480,8 @@ function start(){
     Object.keys(PIN_IMG).forEach(k => {
       PIN_IMG[k] = new kakao.maps.MarkerImage(pinSvg(COLOR[k]), new kakao.maps.Size(26,34),
         {offset:new kakao.maps.Point(13,33)});
+      PIN_SEL[k] = new kakao.maps.MarkerImage(pinSvg(COLOR[k], 1.35), new kakao.maps.Size(35,46),
+        {offset:new kakao.maps.Point(17,45)});
     });
     map = new kakao.maps.Map($('#map'), {
       center: new kakao.maps.LatLng(37.4979, 127.0276), level: 6,
@@ -614,7 +619,10 @@ function bindUI(){
   $('#qClear').addEventListener('click', () => { q.value=''; hideResults(); $('#qClear').classList.add('hidden'); q.focus(); });
 
   $('#shClose').addEventListener('click', closeSheet);
-  $('#sheetHandle').addEventListener('click', () => $('#sheet').classList.toggle('full'));
+  $('#sheetHandle').addEventListener('click', () => {
+    $('#sheet').classList.toggle('full');
+    setTimeout(measureSheet, 300);
+  });
 
   $('#fabDistrict').addEventListener('click', () => {
     districtOn = !districtOn;
@@ -702,14 +710,14 @@ function flyTo(b, level){
 function closeSheet(){
   $('#sheet').classList.remove('show','full');
   document.body.classList.remove('sheet-open');
-  if (cur) { const m = markers.get(cur.id); if (m) m.marker.setZIndex(1); }
+  if (cur) { const m = markers.get(cur.id); if (m) { m.marker.setZIndex(1); m.marker.setImage(PIN_IMG[cur.kind] || PIN_IMG['임대인']); } }
   cur = null;
 }
 function openSheet(b, pan){
   cur = b;
   markers.forEach(({marker}) => marker.setZIndex(1));
   const m = markers.get(b.id);
-  if (m) m.marker.setZIndex(10);
+  if (m) { m.marker.setZIndex(10); m.marker.setImage(PIN_SEL[b.kind] || PIN_SEL['임대인']); }
 
   $('#shCore').innerHTML = `${esc(b.core)} <span class="pill ${b.kind}">${b.kind === 'both' ? '임대인+관리인' : esc(b.kind)}</span>`;
   $('#shBname').textContent = b.bname || '';
@@ -752,7 +760,7 @@ function openSheet(b, pan){
     map.panTo(pos);
     setTimeout(() => {
       const h = $('#sheet').getBoundingClientRect().height;
-      map.panBy(0, Math.round(h * 0.28));
+      map.panBy(0, -Math.round(h * 0.42));
     }, 260);
   }
 }
