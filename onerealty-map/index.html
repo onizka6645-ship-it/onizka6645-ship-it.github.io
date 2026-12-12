@@ -478,6 +478,18 @@ function start(){
     renderCount();
     positionResultsPanel();
     window.addEventListener('resize', positionResultsPanel);
+    const qParam = new URLSearchParams(location.search).get('q');
+    if (qParam) {
+      const norm = s => String(s||'').replace(/\s+/g,'').replace(/^서울(특별시|시)?/,'');
+      const nq = norm(qParam);
+      const hit = ALL.buildings.find(b => norm(b.addr) === nq || norm(b.core) === nq)
+               || ALL.buildings.find(b => norm(b.addr).includes(nq) || (b.core && nq.includes(norm(b.core))));
+      if (hit) {
+        $('#q').value = qParam;
+        $('#qClear').style.display = 'inline-block';
+        setTimeout(() => openSheet(hit, true), 180);
+      }
+    }
   };
   if (window.kakao && kakao.maps) kakaoReady().then(bootMap);
   else {
