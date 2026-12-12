@@ -264,18 +264,11 @@ body.sheet-open .fabs{bottom:calc(var(--sheet-h) + 14px)}
 
     <div class="pw-field" id="pwField">
       <input id="pw" type="password" inputmode="text" autocomplete="current-password"
-             placeholder="비밀번호" aria-label="비밀번호" enterkeyhint="go">
+             placeholder="비밀번호 입력" aria-label="비밀번호" enterkeyhint="go">
     </div>
     <div class="pw-msg" id="pwMsg"></div>
 
-    <div class="keypad" id="keypad">
-      <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button>
-      <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button>
-      <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
-      <button class="key fn" data-k="del" aria-label="지우기">← 지우기</button>
-      <button class="key" data-k="0">0</button>
-      <button class="key open" id="btnOpen">열기</button>
-    </div>
+    <button type="button" class="key open" id="btnOpen" style="width:100%;height:48px;margin-top:4px;">열기</button>
 
     <label class="pw-opt"><input type="checkbox" id="remember"> 이 기기에서 자동 잠금 해제</label>
     <div class="lock-foot">
@@ -363,7 +356,7 @@ body.sheet-open .fabs{bottom:calc(var(--sheet-h) + 14px)}
    - 카카오맵 JS SDK + MarkerClusterer
    ============================================================ */
 const KAKAO_KEY = 'e3bacc9c3b700bed76170e3d38db7be0';
-const PW_LEN = 4;                    // 임시 비밀번호 자릿수(자동 제출용). 8자리로 바뀌면 0으로 두면 됨.
+const PW_LEN = 0;                    // 0 = 자동 제출 끔 (열기 버튼 또는 Enter)
 const LS_KEY = 'onerealty.pw.v1';
 const COLOR = { '임대인':'#3182f6', '관리인':'#12b76a', 'both':'#7c3aed' };
 
@@ -432,6 +425,7 @@ async function tryUnlock(){
     $('#app').classList.remove('hidden');
     start();
   }catch(e){
+    localStorage.removeItem(LS_KEY);
     if (e.message === 'PW') lockError('비밀번호가 맞지 않습니다');
     else lockError(e.message || '불러오지 못했습니다');
   }finally{
@@ -441,14 +435,6 @@ async function tryUnlock(){
 $('#btnOpen').addEventListener('click', tryUnlock);
 pwInput.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
 pwInput.addEventListener('input', () => {
-  $('#pwMsg').textContent = '';
-  if (PW_LEN && pwInput.value.length === PW_LEN) tryUnlock();
-});
-$('#keypad').addEventListener('click', e => {
-  const b = e.target.closest('.key'); if (!b) return;
-  const k = b.dataset.k;
-  if (k === 'del') pwInput.value = pwInput.value.slice(0, -1);
-  else pwInput.value += k;
   $('#pwMsg').textContent = '';
   if (PW_LEN && pwInput.value.length === PW_LEN) tryUnlock();
 });
