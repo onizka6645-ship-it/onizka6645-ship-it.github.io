@@ -248,6 +248,119 @@ body.sheet-open .fabs{bottom:calc(var(--sheet-h) + 14px)}
 @media (min-width:640px){
   .sheet-scroll{padding-left:22px;padding-right:22px}
 }
+
+/* ---------- 조건 필터 패널 ---------- */
+.flt-head{display:flex;align-items:center;gap:6px;margin-top:6px;padding:8px 4px 2px;border-top:1px solid var(--line2);cursor:pointer;user-select:none}
+.flt-head .flt-ic{font-size:13px}
+.flt-title{font-size:13px;font-weight:750;letter-spacing:-.2px;color:#333d4b}
+.flt-badge{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--blue-dark);background:var(--blue-soft);border-radius:8px;padding:3px 8px;letter-spacing:-.1px}
+.flt-badge.on{background:var(--blue);color:#fff}
+.flt-arrow{width:16px;height:16px;color:#8b95a1;transition:transform .18s;flex:none}
+.flt-head.open .flt-arrow{transform:rotate(180deg)}
+.flt-body{margin-top:7px;padding:2px 2px 4px;display:flex;flex-direction:column;gap:9px;max-height:52vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.flt-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flt-row.col{flex-direction:column;align-items:stretch;gap:5px}
+.flt-lb{width:60px;flex:none;font-size:11.5px;font-weight:700;color:#6b7684;letter-spacing:-.1px}
+.flt-row.col .flt-lb{width:auto}
+.flt-sel{flex:1;min-width:0;height:32px;border:1px solid var(--line);border-radius:9px;background:#f7f8fa;font-size:12.5px;font-weight:600;color:#333d4b;padding:0 8px;outline:none}
+.flt-range{display:flex;align-items:center;gap:4px;flex:1;min-width:0}
+.flt-range input{width:58px;height:32px;border:1px solid var(--line);border-radius:9px;background:#f7f8fa;text-align:center;font-size:13px;font-weight:600;color:var(--ink);outline:none;padding:0 4px;-webkit-appearance:none;appearance:none}
+.flt-range input:focus{border-color:#bcd5fb;background:#fff}
+.flt-range span{font-size:12px;color:#8b95a1}
+.flt-chk{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#4e5968;font-weight:600;white-space:nowrap}
+.flt-chk input{accent-color:var(--blue);width:15px;height:15px;margin:0}
+.flt-quick{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.flt-quick::-webkit-scrollbar{display:none}
+.qbtn{height:28px;padding:0 10px;border-radius:8px;background:#f2f4f7;color:#4e5968;font-size:12px;font-weight:700;white-space:nowrap;flex:none}
+.qbtn.on{background:var(--ink);color:#fff}
+.flt-seg{display:flex;background:#f2f4f7;border-radius:9px;padding:2px;gap:2px}
+.sbtn{flex:1;height:28px;border-radius:7px;font-size:12px;font-weight:700;color:#6b7684}
+.sbtn.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(23,31,42,.12)}
+.flt-note{font-size:10.5px;color:#a9b1ba}
+.flt-foot{display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--line2)}
+.flt-count{font-size:12px;font-weight:700;color:#333d4b}
+.flt-count b{color:var(--blue-dark)}
+.flt-reset{margin-left:auto;height:30px;padding:0 12px;border-radius:9px;background:#f2f4f7;font-size:12px;font-weight:700;color:#4e5968}
+.flt-reset:active{background:#e5e8eb}
+.tool-row{display:flex;gap:6px;margin-top:7px}
+.zone-btn{flex:1;height:35px;border-radius:10px;background:#f2f4f7;color:#333d4b;font-size:12.5px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:5px;letter-spacing:-.2px;transition:background .12s,color .12s}
+.zone-btn:active{background:#e5e8eb}
+.zone-btn.on{background:var(--ink);color:#fff}
+#map.zone-draw{cursor:crosshair}
+#map.zone-draw .pin,#map.zone-draw .cluster{pointer-events:none}
+
+/* 구역 그리기 안내 바 */
+.zone-bar{position:absolute;left:10px;right:10px;z-index:21;max-width:540px;margin:0 auto;background:rgba(255,255,255,.98);border-radius:16px;box-shadow:var(--shadow-card);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.zb-msg{font-size:12.5px;font-weight:700;color:#333d4b;letter-spacing:-.1px}
+.zb-btns{display:flex;gap:6px}
+.zb-btn{flex:1;height:34px;border-radius:10px;background:#f2f4f7;font-size:12.5px;font-weight:700;color:#4e5968}
+.zb-btn:active{background:#e5e8eb}
+.zb-btn.primary{background:var(--blue);color:#fff}
+.zb-btn.primary:active{background:var(--blue-dark)}
+.zb-btn:disabled{opacity:.4}
+.zdot{width:17px;height:17px;border-radius:50%;background:#3182f6;border:2px solid #fff;color:#fff;font-size:9px;font-weight:800;display:grid;place-items:center;box-shadow:0 2px 6px rgba(23,31,42,.28);pointer-events:none}
+.zdot.first{background:#191f28}
+
+/* ---------- 선택 구역 목록 패널 ---------- */
+#zonePanel{position:fixed;left:0;right:0;bottom:0;z-index:29;background:#fff;border-radius:24px 24px 0 0;box-shadow:var(--shadow-sheet);max-width:560px;margin:0 auto;max-height:min(64vh,560px);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom);transform:translateY(102%);transition:transform .28s cubic-bezier(.22,.9,.24,1);visibility:hidden}
+#zonePanel.show{transform:translateY(0);visibility:visible}
+.zp-head{display:flex;align-items:flex-start;gap:8px;padding:14px 16px 8px;flex:none}
+.zp-title{font-size:15px;font-weight:800;letter-spacing:-.3px;line-height:1.3}
+.zp-title b{color:var(--blue-dark)}
+.zp-sub{display:block;font-size:11px;color:var(--sub);font-weight:600;margin-top:2px;letter-spacing:-.1px;word-break:keep-all}
+.zp-actions{margin-left:auto;display:flex;gap:5px;flex:none}
+.zp-actions .mini{height:30px;font-size:11.5px;padding:0 9px}
+.zp-tools{display:flex;align-items:center;gap:6px;padding:0 16px 8px;flex-wrap:wrap;flex:none}
+.zp-tools .mini{height:30px;font-size:12px}
+.zp-all{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#6b7684;font-weight:600;white-space:nowrap}
+.zp-all input{accent-color:var(--blue);width:15px;height:15px;margin:0}
+.zp-list{overflow:auto;padding:0 10px 14px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.zi{display:flex;gap:8px;align-items:flex-start;padding:10px 6px;border-radius:12px;cursor:pointer}
+.zi+.zi{border-top:1px solid #f4f6f8}
+.zi:active{background:#f7f8fa}
+.zi-chk{margin-top:4px;width:18px;height:18px;accent-color:var(--blue);flex:none}
+.zi .bar{width:3px;align-self:stretch;border-radius:2px;background:var(--blue);flex:none}
+.zi .bar[data-k="관리인"]{background:var(--green)}
+.zi .bar[data-k="both"]{background:var(--purple)}
+.zi-b{flex:1;min-width:0}
+.zi-t1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.zi-addr{font-size:14.5px;font-weight:800;letter-spacing:-.3px}
+.zi-name{font-size:12px;font-weight:700;color:#4e5968}
+.zi-t2{font-size:11.5px;color:#6b7684;margin-top:2px;letter-spacing:-.1px;word-break:keep-all}
+.zi-t2 b{color:var(--blue-dark)}
+.zi-ph{display:flex;flex-direction:column;gap:4px;margin-top:5px}
+.zi-ph-row{display:flex;align-items:center;gap:6px}
+.zi-num{font-size:14px;font-weight:750;letter-spacing:.1px;font-variant-numeric:tabular-nums;flex:1;min-width:0}
+.zi-num .lb{font-size:10px;font-weight:700;color:var(--sub);margin-right:4px;letter-spacing:-.1px}
+.zi-copy{height:28px;padding:0 9px;font-size:11.5px;border-radius:8px}
+#zonePill{position:fixed;left:12px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:18;height:40px;padding:0 14px;border-radius:13px;background:#191f28;color:#fff;font-size:12.5px;font-weight:700;box-shadow:0 6px 18px rgba(23,31,42,.25);display:flex;align-items:center;gap:6px}
+#zonePill b{color:#8fc0ff}
+body.sheet-open #zonePill{display:none}
+body.zone-open .fabs{bottom:calc(var(--zone-h,0px) + 14px)}
+
+/* ---------- 시트: 건축물대장 카드 ---------- */
+.lg-card{margin-top:12px;background:#f7f8fa;border-radius:15px;padding:11px 12px}
+.lg-chips{display:flex;flex-wrap:wrap;gap:5px}
+.lg-chip{font-size:11.5px;font-weight:700;color:#333d4b;background:#fff;border:1px solid #e8ecf0;border-radius:8px;padding:3px 8px;letter-spacing:-.1px}
+.lg-chip b{color:var(--blue-dark)}
+.lg-chip.dim{color:#8b95a1;font-weight:600}
+.lg-tb-wrap{margin-top:9px;max-height:230px;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:10px;background:#fff;border:1px solid #edf0f3}
+.lg-tb{width:100%;border-collapse:collapse;font-size:12px}
+.lg-tb th{position:sticky;top:0;background:#fafbfc;color:#8b95a1;font-size:10.5px;font-weight:700;text-align:left;padding:6px 8px;border-bottom:1px solid #eef1f4;z-index:1}
+.lg-tb td{padding:6px 8px;border-bottom:1px solid #f4f6f8;vertical-align:top;color:#333d4b}
+.lg-tb tr:last-child td{border-bottom:0}
+.lg-tb td.fl{font-weight:700;white-space:nowrap}
+.lg-tb td.num{font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lg-tb td.sqm{color:#8b95a1;white-space:nowrap;font-size:11px}
+.lg-tb td.purps{color:#6b7684;font-size:11px;line-height:1.35}
+.lg-tb tr.hit td{background:var(--blue-soft)}
+.lg-tb tr.hit td.fl,.lg-tb tr.hit td.num{color:var(--blue-dark)}
+.lg-legend{margin-top:6px;font-size:10.5px;color:var(--blue-dark);font-weight:700;display:flex;align-items:center;gap:4px}
+.lg-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--blue-soft);border:1px solid #bcd5fb}
+.lg-empty{margin-top:2px;font-size:11.5px;color:#8b95a1;line-height:1.5}
+@media (min-width:640px){
+  .zp-list{padding-left:16px;padding-right:16px}
+}
 </style>
 </head>
 <body>
@@ -302,7 +415,85 @@ body.sheet-open .fabs{bottom:calc(var(--sheet-h) + 14px)}
     <div class="chips" id="distChips" style="margin-top:2px"></div>
     <div class="chips" id="dongChips" style="margin-top:0;display:none"></div>
     <div class="count-line" id="countLine"></div>
+
+    <div class="flt-head" id="fltToggle" role="button" aria-expanded="false">
+      <span class="flt-ic">🔍</span><span class="flt-title">조건 필터</span>
+      <span class="flt-badge" id="fltBadge">조건 일치 0곳</span>
+      <svg class="flt-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="flt-body hidden" id="fltBody">
+      <div class="flt-row">
+        <label class="flt-lb" for="fSector">섹터</label>
+        <select id="fSector" class="flt-sel"></select>
+        <label class="flt-chk"><input type="checkbox" id="fInView"> 현재 화면만</label>
+      </div>
+      <div class="flt-row">
+        <label class="flt-lb">층 범위</label>
+        <div class="flt-range">
+          <input id="fMinF" type="text" inputmode="numeric" placeholder="최소" aria-label="최소 층">
+          <span>~</span>
+          <input id="fMaxF" type="text" inputmode="numeric" placeholder="최대" aria-label="최대 층">
+          <span>층</span>
+        </div>
+        <label class="flt-chk"><input type="checkbox" id="fIncB"> 지하 포함</label>
+      </div>
+      <div class="flt-row">
+        <label class="flt-lb">평수 범위</label>
+        <div class="flt-range">
+          <input id="fMinA" type="text" inputmode="decimal" placeholder="최소" aria-label="최소 평">
+          <span>~</span>
+          <input id="fMaxA" type="text" inputmode="decimal" placeholder="최대" aria-label="최대 평">
+          <span>평</span>
+        </div>
+        <span class="flt-note">(대장면적 기준)</span>
+      </div>
+      <div class="flt-row col">
+        <label class="flt-lb">사용승인 연도</label>
+        <div class="flt-quick" id="fYears">
+          <button type="button" class="qbtn on" data-year="">전체</button>
+          <button type="button" class="qbtn" data-year="2020">2020년~</button>
+          <button type="button" class="qbtn" data-year="2015">2015년~</button>
+          <button type="button" class="qbtn" data-year="2010">2010년~</button>
+          <button type="button" class="qbtn" data-year="2000">2000년~</button>
+        </div>
+        <div class="flt-range">
+          <input id="fMinY" type="text" inputmode="numeric" placeholder="최소 연도" aria-label="최소 연도">
+          <span>~</span>
+          <input id="fMaxY" type="text" inputmode="numeric" placeholder="최대 연도" aria-label="최대 연도">
+          <span>년</span>
+        </div>
+      </div>
+      <div class="flt-row col">
+        <label class="flt-lb">옵션</label>
+        <div class="flt-chk" style="gap:12px">
+          <label class="flt-chk"><input type="checkbox" id="fEv"> E/V 있음</label>
+          <label class="flt-chk"><input type="checkbox" id="fLand"> 임대인 직접번호만</label>
+        </div>
+        <div class="flt-seg" id="fUse">
+          <button type="button" class="sbtn on" data-use="전체">전체</button>
+          <button type="button" class="sbtn" data-use="사무실">사무실</button>
+          <button type="button" class="sbtn" data-use="근생·상가">근생·상가</button>
+        </div>
+      </div>
+      <div class="flt-foot">
+        <span class="flt-count" id="fltCount">조건 일치 <b>0</b>곳</span>
+        <button type="button" class="flt-reset" id="fReset">초기화</button>
+      </div>
+    </div>
+
+    <div class="tool-row">
+      <button type="button" class="zone-btn" id="btnZone">📐 구역 선택</button>
+    </div>
    </div>
+  </div>
+
+  <div class="zone-bar hidden" id="zoneBar">
+    <div class="zb-msg" id="zbMsg">지도를 탭해 꼭짓점을 찍으세요 (3점 이상)</div>
+    <div class="zb-btns">
+      <button type="button" class="zb-btn" id="zbUndo">되돌리기</button>
+      <button type="button" class="zb-btn primary" id="zbDone" disabled>선택 완료</button>
+      <button type="button" class="zb-btn" id="zbClear">구역 해제</button>
+    </div>
   </div>
 
   <div id="results"></div>
@@ -335,6 +526,7 @@ body.sheet-open .fabs{bottom:calc(var(--sheet-h) + 14px)}
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
+    <div class="lg-card" id="shLedger"></div>
     <div class="contacts" id="shContacts"></div>
     <div class="sh-foot">
       <a class="btn kakao" id="lnkMap" target="_blank" rel="noopener">
@@ -348,6 +540,25 @@ body.sheet-open .fabs{bottom:calc(var(--sheet-h) + 14px)}
     </div>
   </div>
 </div>
+
+<!-- ============ 선택 구역 목록 패널 ============ -->
+<div id="zonePanel">
+  <div class="zp-head">
+    <div class="zp-title">선택 구역 <b id="zpCount">0</b>곳 <span class="zp-sub" id="zpCond"></span></div>
+    <div class="zp-actions">
+      <button type="button" class="mini" id="zpEdit">구역 수정</button>
+      <button type="button" class="mini" id="zpClear">해제</button>
+      <button type="button" class="mini" id="zpMin" aria-label="접기">숨기기</button>
+    </div>
+  </div>
+  <div class="zp-tools">
+    <label class="zp-all"><input type="checkbox" id="zpAll"> 전체 선택</label>
+    <button type="button" class="mini call" id="zpCopyAll">전체 목록 복사</button>
+    <button type="button" class="mini" id="zpCopySel">선택 복사 <span id="zpSelN">0</span></button>
+  </div>
+  <div class="zp-list" id="zpList"></div>
+</div>
+<button type="button" id="zonePill" class="hidden"></button>
 
 <div id="toast"></div>
 
@@ -369,6 +580,17 @@ let cur = null;            // 선택된 건물
 let roleFilter = '전체', distFilter = '전체', dongFilter = '전체';
 let districtOn = false;
 
+/* ---------- 건축물대장 조건 필터 / 구역 선택 상태 ---------- */
+const PY = 3.305785;   // 1평 = 3.305785㎡
+const F = { minF:null, maxF:null, incB:false, minA:null, maxA:null,
+            aprMin:null, aprMax:null, ev:false, landPhone:false, use:'전체', inView:false };
+let zoneMode = null;        // null | 'draw' | 'done'
+let zonePts = [];           // [{lat, lng}]
+let zoneOverlays = [];      // kakao overlays (polygon/polyline/dots)
+let zoneBuildings = [];     // 선택 구역 안 + 조건 일치 건물
+let zoneChecked = new Set();// 복사할 항목 체크
+let zonePanelOpen = false;
+
 const $ = s => document.querySelector(s);
 const won = n => n.toLocaleString('ko-KR');
 
@@ -387,6 +609,97 @@ async function copyText(s){
   }catch(e){ return false; }
 }
 const esc = s => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- 건축물대장 헬퍼 ---------- */
+function numOrNull(v){ const s = String(v==null?'':v).replace(/[,\s]/g,''); if (!s) return null; const n = Number(s); return isFinite(n) ? n : null; }
+function pyOf(area){ return Math.round((area / PY) * 10) / 10; }
+function floorLabel(gb, no){
+  if (gb === 0) return no > 0 ? no + '층' : '지상';
+  if (gb === 1) return '지하' + (no > 0 ? no + '층' : '');
+  if (gb === 2) return '옥탑' + (no > 1 ? no + '층' : '');
+  return '기타';
+}
+function useClass(mp){
+  mp = mp || '';
+  if (mp.includes('업무')) return '사무실';
+  if (mp.includes('근린생활') || mp.includes('판매')) return '근생·상가';
+  return '기타';
+}
+function ledgerActive(){ return F.minF !== null || F.maxF !== null || F.minA !== null || F.maxA !== null; }
+function ledgerYearActive(){ return F.aprMin !== null || F.aprMax !== null; }
+function lgMatchFloor(f){
+  // f = [gb, no, area, purpsString]  (gb: 0 지상 / 1 지하 / 2 옥탑 / 3 기타)
+  const gb = f[0], no = f[1];
+  if (F.minF !== null || F.maxF !== null){
+    if (gb === 0){ if (F.minF !== null && no < F.minF) return false; if (F.maxF !== null && no > F.maxF) return false; }
+    else if (gb === 1){ if (!F.incB) return false; if (F.minF !== null && no < F.minF) return false; if (F.maxF !== null && no > F.maxF) return false; }
+    else return false;
+  }
+  if (F.minA !== null || F.maxA !== null){
+    if (!(f[2] > 0)) return false;
+    const py = pyOf(f[2]);
+    if (F.minA !== null && py < F.minA) return false;
+    if (F.maxA !== null && py > F.maxA) return false;
+  }
+  return true;
+}
+function matchLedger(b){
+  const lg = b.lg;
+  if (ledgerYearActive()){
+    if (!lg || !lg.ay) return {ok:false, keys:new Set()};
+    if (F.aprMin !== null && lg.ay < F.aprMin) return {ok:false, keys:new Set()};
+    if (F.aprMax !== null && lg.ay > F.aprMax) return {ok:false, keys:new Set()};
+  }
+  if (F.ev && (!lg || !(lg.ev > 0))) return {ok:false, keys:new Set()};
+  if (F.use !== '전체' && useClass(lg && lg.mp) !== F.use) return {ok:false, keys:new Set()};
+  if (F.landPhone && !b.contacts.some(c => (c.label === '임대인' || c.label === 'both') && (c.phones||[]).length)) return {ok:false, keys:new Set()};
+  const keys = new Set();
+  if (ledgerActive()){
+    const fl = (lg && lg.fl) || [];
+    if (!fl.length) return {ok:false, keys:new Set()};
+    for (const f of fl) if (lgMatchFloor(f)) keys.add(f[0] + '-' + f[1]);
+    if (!keys.size) return {ok:false, keys:new Set()};
+  }
+  return {ok:true, keys};
+}
+function groupFloors(lg){
+  const m = new Map();
+  (lg.fl || []).forEach(f => {
+    const k = f[0] + '-' + f[1];
+    let g = m.get(k);
+    if (!g){ g = {gb:f[0], no:f[1], area:0, set:new Set()}; m.set(k, g); }
+    g.area += f[2];
+    if (f[3]) String(f[3]).split('/').forEach(x => { x = x.trim(); if (x) g.set.add(x); });
+  });
+  const gbOrd = {0:0, 2:1, 1:2, 3:3};
+  return [...m.values()].map(g => ({gb:g.gb, no:g.no, area:g.area, py:pyOf(g.area), purps:[...g.set]}))
+    .sort((a,c) => (gbOrd[a.gb] - gbOrd[c.gb]) || (a.no - c.no));
+}
+function hitSummary(b){
+  const lg = b.lg; if (!lg || !lg.fl) return '';
+  const keys = matchLedger(b).keys; if (!keys.size) return '';
+  const stat = new Map();
+  lg.fl.forEach(f => {
+    const k = f[0] + '-' + f[1];
+    if (!keys.has(k)) return;
+    const s = stat.get(k) || {gb:f[0], no:f[1], area:0};
+    s.area += f[2]; stat.set(k, s);
+  });
+  const arr = [...stat.values()].sort((a,c) => ((a.gb===0?0:1) - (c.gb===0?0:1)) || (a.no - c.no));
+  const parts = arr.map(s => `${floorLabel(s.gb, s.no)} ${pyOf(s.area).toFixed(1)}평`);
+  return parts.length <= 3 ? parts.join(', ') : parts.slice(0,3).join(', ') + ` 외 ${parts.length-3}층`;
+}
+function pointInPoly(lat, lng, pts){
+  // 레이캐스팅 + 변(邊) 위는 내부로 처리
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++){
+    const xi = pts[i].lng, yi = pts[i].lat, xj = pts[j].lng, yj = pts[j].lat;
+    const cross = Math.abs((xj - xi) * (lat - yi) - (yj - yi) * (lng - xi));
+    if (cross < 1e-13 && lng >= Math.min(xi, xj) - 1e-9 && lng <= Math.max(xi, xj) + 1e-9 && lat >= Math.min(yi, yj) - 1e-9 && lat <= Math.max(yi, yj) + 1e-9) return true;
+    if (((yi > lat) !== (yj > lat)) && (lng < (xj - xi) * (lat - yi) / (yj - yi) + xi)) inside = !inside;
+  }
+  return inside;
+}
 
 /* ---------- 복호화 ---------- */
 async function decryptData(pw){
@@ -481,8 +794,9 @@ function start(){
     });
     buildMarkers();
     buildDistChips();
+    buildFilterUI();
     bindUI();
-    renderCount();
+    applyFilter();
     positionResultsPanel();
     window.addEventListener('resize', positionResultsPanel);
     const qParam = new URLSearchParams(location.search).get('q');
@@ -532,18 +846,93 @@ function buildMarkers(){
   clusterer.addMarkers([...markers.values()].map(m => m.marker));
 }
 
+function anyFilterActive(){
+  return ['minF','maxF','minA','maxA','aprMin','aprMax'].some(k => F[k] !== null)
+    || F.incB || F.ev || F.landPhone || F.inView || F.use !== '전체'
+    || dongFilter !== '전체' || distFilter !== '전체' || roleFilter !== '전체';
+}
+function passConditions(b, bounds){
+  if (roleFilter !== '전체' && !(b.kind === roleFilter || b.kind === 'both')) return false;
+  if (distFilter !== '전체') { if (distFilter === '그 외' ? ['강남구','서초구'].includes(b.district) : b.district !== distFilter) return false; }
+  if (dongFilter !== '전체' && b.dong !== dongFilter) return false;
+  if (F.inView && bounds && !bounds.contain(new kakao.maps.LatLng(b.lat, b.lng))) return false;
+  return matchLedger(b).ok;
+}
 function applyFilter(){
-  const list = [];
-  markers.forEach(({marker, b}) => {
-    let ok = true;
-    if (roleFilter !== '전체') ok = ok && (b.kind === roleFilter || b.kind === 'both');
-    if (distFilter !== '전체') ok = ok && (distFilter === '그 외' ? !['강남구','서초구'].includes(b.district) : b.district === distFilter);
-    if (dongFilter !== '전체') ok = ok && b.dong === dongFilter;
-    if (ok) list.push(marker);
-  });
+  if (!ALL || !clusterer) return;
+  const bounds = F.inView ? map.getBounds() : null;
+  const matched = [];
+  markers.forEach(({b}) => { if (passConditions(b, bounds)) matched.push(b); });
+  const badge = $('#fltBadge');
+  if (badge) { badge.textContent = `조건 일치 ${won(matched.length)}곳`; badge.classList.toggle('on', anyFilterActive()); }
+  const fc = $('#fltCount'); if (fc) fc.innerHTML = `조건 일치 <b>${won(matched.length)}</b>곳`;
+  let shown = matched;
+  if (zoneMode === 'done' && zonePts.length >= 3) {
+    zoneBuildings = matched.filter(b => pointInPoly(b.lat, b.lng, zonePts));
+    shown = zoneBuildings;
+    renderZoneList();
+  }
   clusterer.clear();
-  clusterer.addMarkers(list);
-  renderCount(list.length);
+  if (zoneMode !== 'draw') clusterer.addMarkers(shown.map(b => markers.get(b.id).marker));
+  renderCount(shown.length);
+  updateZonePill();
+  positionResultsPanel();
+}
+
+/* ---------- 조건 필터 UI ---------- */
+function buildFilterUI(){
+  const sel = $('#fSector');
+  if (!sel) return;
+  const counts = {};
+  ALL.buildings.forEach(b => { counts[b.dong] = (counts[b.dong] || 0) + 1; });
+  const keys = Object.keys(counts).sort((a,b) => counts[b] - counts[a] || a.localeCompare(b, 'ko'));
+  sel.innerHTML = `<option value="전체">전체</option>` +
+    keys.slice(0, 20).map(d => `<option value="${esc(d)}">${esc(d)} (${counts[d]})</option>`).join('');
+  sel.value = dongFilter;
+}
+function setSectorSelect(val){
+  const sel = $('#fSector'); if (!sel) return;
+  if (![...sel.options].some(o => o.value === val)) {
+    const o = document.createElement('option'); o.value = val; o.textContent = val; sel.appendChild(o);
+  }
+  sel.value = val;
+}
+function syncYearQuick(){
+  const btns = [...$('#fYears').children];
+  let match = '';
+  if (F.aprMin === null && F.aprMax === null) match = '';
+  else if (F.aprMax === null && F.aprMin !== null && btns.some(b => b.dataset.year === String(F.aprMin))) match = String(F.aprMin);
+  else match = '__none__';
+  btns.forEach(b => b.classList.toggle('on', match !== '__none__' && b.dataset.year === match));
+}
+function readFilters(){
+  F.minF = numOrNull($('#fMinF').value); F.maxF = numOrNull($('#fMaxF').value);
+  F.incB = $('#fIncB').checked;
+  F.minA = numOrNull($('#fMinA').value); F.maxA = numOrNull($('#fMaxA').value);
+  F.aprMin = numOrNull($('#fMinY').value); F.aprMax = numOrNull($('#fMaxY').value);
+  F.ev = $('#fEv').checked; F.landPhone = $('#fLand').checked;
+  F.inView = $('#fInView').checked;
+  syncYearQuick();
+}
+function rangeText(a, b, unit){
+  if (a !== null && b !== null) return `${a}~${b}${unit}`;
+  if (a !== null) return `${a}${unit} 이상`;
+  if (b !== null) return `${b}${unit} 이하`;
+  return '';
+}
+function condSummary(){
+  const p = [];
+  if (roleFilter !== '전체') p.push(roleFilter);
+  if (distFilter !== '전체') p.push(distFilter);
+  if (dongFilter !== '전체') p.push(dongFilter);
+  if (F.minF !== null || F.maxF !== null) p.push(rangeText(F.minF, F.maxF, '층') + (F.incB ? '(지하포함)' : ''));
+  if (F.minA !== null || F.maxA !== null) p.push(rangeText(F.minA, F.maxA, '평'));
+  if (F.aprMin !== null || F.aprMax !== null) p.push(rangeText(F.aprMin, F.aprMax, '년'));
+  if (F.ev) p.push('E/V 있음');
+  if (F.landPhone) p.push('임대인 직접번호');
+  if (F.use !== '전체') p.push(F.use);
+  if (F.inView) p.push('현재 화면만');
+  return p.length ? p.join(' · ') : '조건 없음';
 }
 
 function renderCount(n){
@@ -566,6 +955,7 @@ function buildDistChips(){
     const b = e.target.closest('.chip'); if (!b) return;
     distFilter = b.dataset.dist;
     dongFilter = '전체';
+    setSectorSelect('전체');
     [...el.children].forEach(c => c.classList.toggle('on', c === b));
     buildDongChips();
     applyFilter();
@@ -586,11 +976,12 @@ function buildDongChips(){
   const keys = Object.keys(counts).sort((a,b) => counts[b] - counts[a]);
   if (!keys.length) { el.style.display = 'none'; return; }
   el.style.display = 'flex';
-  el.innerHTML = `<button class="chip on" data-dong="전체" style="height:27px;font-size:12px">전체 동</button>` +
-    keys.map(d => `<button class="chip" data-dong="${esc(d)}" style="height:27px;font-size:12px">${esc(d)} <span style="color:#a9b1ba;margin-left:3px">${counts[d]}</span></button>`).join('');
+  el.innerHTML = `<button class="chip${dongFilter==='전체'?' on':''}" data-dong="전체" style="height:27px;font-size:12px">전체 동</button>` +
+    keys.map(d => `<button class="chip${dongFilter===d?' on':''}" data-dong="${esc(d)}" style="height:27px;font-size:12px">${esc(d)} <span style="color:#a9b1ba;margin-left:3px">${counts[d]}</span></button>`).join('');
   el.onclick = e => {
     const b = e.target.closest('.chip'); if (!b) return;
     dongFilter = b.dataset.dong;
+    setSectorSelect(dongFilter);
     [...el.children].forEach(c => c.classList.toggle('on', c === b));
     applyFilter();
     positionResultsPanel();
@@ -605,7 +996,10 @@ function positionResultsPanel(){
   const tb = document.querySelector('.topbar');
   if (!tb) return;
   const r = tb.getBoundingClientRect();
-  $('#results').style.top = Math.round(r.bottom + 8) + 'px';
+  const top = Math.round(r.bottom + 8) + 'px';
+  $('#results').style.top = top;
+  const zb = $('#zoneBar');
+  if (zb) zb.style.top = top;
 }
 
 function bindUI(){
@@ -654,6 +1048,98 @@ function bindUI(){
   });
 
   map.addListener('dragstart', hideResults);
+  map.addListener('idle', () => { if (F.inView) applyFilter(); });
+  kakao.maps.event.addListener(map, 'click', e => {
+    if (zoneMode === 'draw' && e.latLng) addZonePoint(e.latLng);
+  });
+
+  /* 조건 필터 패널 */
+  $('#fltToggle').addEventListener('click', () => {
+    const open = $('#fltBody').classList.toggle('hidden') === false;
+    $('#fltToggle').classList.toggle('open', open);
+    $('#fltToggle').setAttribute('aria-expanded', String(open));
+    positionResultsPanel();
+  });
+  ['#fMinF','#fMaxF','#fMinA','#fMaxA','#fMinY','#fMaxY'].forEach(s => {
+    const el = $(s);
+    if (!el) return;
+    el.addEventListener('input', () => { readFilters(); applyFilter(); });
+  });
+  ['#fIncB','#fEv','#fLand','#fInView'].forEach(s => {
+    const el = $(s);
+    if (!el) return;
+    el.addEventListener('change', () => { readFilters(); applyFilter(); });
+  });
+  $('#fYears').addEventListener('click', e => {
+    const b = e.target.closest('.qbtn'); if (!b) return;
+    const y = b.dataset.year;
+    if (y === '') { $('#fMinY').value = ''; $('#fMaxY').value = ''; }
+    else { $('#fMinY').value = y; $('#fMaxY').value = ''; }
+    readFilters(); applyFilter();
+  });
+  $('#fUse').addEventListener('click', e => {
+    const b = e.target.closest('.sbtn'); if (!b) return;
+    F.use = b.dataset.use;
+    [...$('#fUse').children].forEach(c => c.classList.toggle('on', c === b));
+    applyFilter();
+  });
+  $('#fSector').addEventListener('change', e => {
+    dongFilter = e.target.value;
+    if (dongFilter !== '전체' && distFilter !== '전체') {
+      distFilter = '전체';
+      [...$('#distChips').children].forEach(c => c.classList.toggle('on', c.dataset.dist === '전체'));
+    }
+    buildDongChips();
+    applyFilter();
+  });
+  $('#fReset').addEventListener('click', () => {
+    ['#fMinF','#fMaxF','#fMinA','#fMaxA','#fMinY','#fMaxY'].forEach(s => $(s).value = '');
+    ['#fIncB','#fEv','#fLand','#fInView'].forEach(s => $(s).checked = false);
+    F.use = '전체';
+    [...$('#fUse').children].forEach(c => c.classList.toggle('on', c.dataset.use === '전체'));
+    dongFilter = '전체'; setSectorSelect('전체'); buildDongChips();
+    readFilters(); applyFilter();
+    toast('조건 필터를 초기화했습니다');
+  });
+
+  /* 구역 선택 */
+  $('#btnZone').addEventListener('click', () => startZoneDraw(false));
+  $('#zbUndo').addEventListener('click', undoZonePoint);
+  $('#zbDone').addEventListener('click', finishZone);
+  $('#zbClear').addEventListener('click', clearZone);
+  $('#zpEdit').addEventListener('click', () => startZoneDraw(true));
+  $('#zpClear').addEventListener('click', clearZone);
+  $('#zpMin').addEventListener('click', hideZonePanel);
+  $('#zonePill').addEventListener('click', showZonePanel);
+  $('#zpAll').addEventListener('change', e => {
+    zoneChecked = e.target.checked ? new Set(zoneBuildings.map(b => b.id)) : new Set();
+    renderZoneList();
+  });
+  $('#zpList').addEventListener('change', e => {
+    const chk = e.target.closest('.zi-chk'); if (!chk) return;
+    const id = Number(chk.dataset.zid);
+    if (chk.checked) zoneChecked.add(id); else zoneChecked.delete(id);
+    updateZoneSelUI();
+  });
+  $('#zpList').addEventListener('click', e => {
+    if (e.target.closest('[data-copy]') || e.target.closest('.zi-chk')) return;
+    const row = e.target.closest('.zi[data-zid]'); if (!row) return;
+    const m = markers.get(Number(row.dataset.zid)); if (!m) return;
+    hideZonePanel();
+    flyTo(m.b, 3);
+    openSheet(m.b, true);
+  });
+  $('#zpCopyAll').addEventListener('click', async () => {
+    if (!zoneBuildings.length) { toast('복사할 건물이 없습니다'); return; }
+    const ok = await copyText(zoneCopyText(zoneBuildings));
+    toast(ok ? `전체 ${zoneBuildings.length}곳 복사됨` : '복사 실패');
+  });
+  $('#zpCopySel').addEventListener('click', async () => {
+    const list = zoneBuildings.filter(b => zoneChecked.has(b.id));
+    if (!list.length) { toast('복사할 항목을 먼저 체크해 주세요'); return; }
+    const ok = await copyText(zoneCopyText(list));
+    toast(ok ? `선택 ${list.length}곳 복사됨` : '복사 실패');
+  });
 }
 
 /* ---------- 검색 ---------- */
@@ -727,15 +1213,18 @@ function closeSheet(){
   cur = null;
 }
 function openSheet(b, pan){
+  if (zonePanelOpen) hideZonePanel();
   cur = b;
   markers.forEach(({marker}) => marker.setZIndex(1));
   const m = markers.get(b.id);
   if (m) { m.marker.setZIndex(10); m.marker.setImage(PIN_SEL[b.kind] || PIN_SEL['임대인']); }
 
   $('#shCore').innerHTML = `${esc(b.core)} <span class="pill ${b.kind}">${b.kind === 'both' ? '임대인+관리인' : esc(b.kind)}</span>`;
-  $('#shBname').textContent = b.bname || '';
-  $('#shBname').classList.toggle('hidden', !b.bname);
+  const bn = b.bname || (b.lg && b.lg.bn) || '';
+  $('#shBname').textContent = bn;
+  $('#shBname').classList.toggle('hidden', !bn);
   $('#shAddr').textContent = b.addr + (b.approx ? ' (위치 근사)' : '');
+  renderSheetLedger(b);
 
   $('#shContacts').innerHTML = b.contacts.map(c => {
     const roleClass = c.label === 'both' ? 'both' : c.label;
@@ -781,6 +1270,216 @@ function centerPinWithSheet(pos, sheetH){
   const wantY = Math.max(150, Math.round((rect.height - sheetH) / 2));
   const target = proj.coordsFromContainerPoint(new kakao.maps.Point(rect.width / 2, rect.height / 2 + (cp.y - wantY)));
   map.panTo(target);
+}
+
+/* ---------- 시트: 건축물대장 표시 ---------- */
+function renderSheetLedger(b){
+  const el = $('#shLedger'); if (!el) return;
+  const lg = b.lg;
+  if (!lg){
+    el.innerHTML = `<div class="lg-empty">건축물대장 정보 없음 (지번 미확인·미등록)</div>`;
+    return;
+  }
+  const chips = [];
+  chips.push(lg.ay ? `<span class="lg-chip"><b>${lg.ay}년</b> 사용승인</span>` : `<span class="lg-chip dim">사용승인 연도 미확인</span>`);
+  chips.push(`<span class="lg-chip${lg.ev > 0 ? '' : ' dim'}">E/V ${lg.ev || 0}기</span>`);
+  chips.push(`<span class="lg-chip${lg.pk > 0 ? '' : ' dim'}">주차 ${lg.pk || 0}대</span>`);
+  if (lg.gf || lg.uf) chips.push(`<span class="lg-chip">지상 ${lg.gf || 0}층${lg.uf ? ' · 지하 ' + lg.uf + '층' : ''}</span>`);
+  if (lg.ta) chips.push(`<span class="lg-chip">연면적 ${won(Math.round(lg.ta / PY))}평</span>`);
+  if (lg.mp) chips.push(`<span class="lg-chip">${esc(lg.mp)}</span>`);
+  const groups = groupFloors(lg);
+  const active = ledgerActive();
+  const hits = active ? matchLedger(b).keys : new Set();
+  let table;
+  if (groups.length){
+    table = `<div class="lg-tb-wrap"><table class="lg-tb"><thead><tr><th>층</th><th>평수</th><th>면적</th><th>용도</th></tr></thead><tbody>` +
+      groups.map(g => {
+        const hit = hits.has(g.gb + '-' + g.no);
+        const m2 = g.area.toLocaleString('ko-KR', {maximumFractionDigits:1});
+        return `<tr class="${hit ? 'hit' : ''}"><td class="fl">${esc(floorLabel(g.gb, g.no))}</td><td class="num">${g.py.toFixed(1)}평</td><td class="sqm">${m2}㎡</td><td class="purps">${esc(g.purps.join(', '))}</td></tr>`;
+      }).join('') + `</tbody></table></div>` +
+      (active ? `<div class="lg-legend"><i></i> 조건 일치 층 강조</div>` : '');
+  } else {
+    table = `<div class="lg-empty" style="margin-top:8px">층별 면적 정보 없음</div>`;
+  }
+  el.innerHTML = `<div class="lg-chips">${chips.join('')}</div>${table}`;
+}
+
+/* ---------- 구역 선택(다각형) ---------- */
+function buildingTitle(b){ return (b.lg && b.lg.bn) || b.bname || ''; }
+function phoneRows(b){
+  const out = [];
+  b.contacts.forEach(c => {
+    const role = c.label === 'both' ? '임대+관리' : c.label;
+    (c.phones || []).forEach(p => out.push({label: p.label || role, number: p.number}));
+  });
+  return out;
+}
+function zoneItemSub(b){
+  const lg = b.lg;
+  const bits = [];
+  if (lg && lg.ay) bits.push(lg.ay + '년');
+  if (ledgerActive()){
+    const hs = hitSummary(b);
+    if (hs) bits.push('조건 일치 ' + hs);
+  } else if (lg){
+    bits.push(`지상 ${lg.gf || 0}층 · 연면적 ${won(Math.round((lg.ta || 0) / PY))}평`);
+  }
+  return bits.join(' · ');
+}
+function zoneCopyText(list){
+  return list.map(b => {
+    const title = buildingTitle(b);
+    const ay = (b.lg && b.lg.ay) ? ` · ${b.lg.ay}년` : '';
+    const lines = [b.addr + (title ? ` (${title})` : '') + ay];
+    const phones = phoneRows(b);
+    if (phones.length) phones.forEach(p => lines.push(`${p.label} ${p.number}`));
+    else lines.push('번호 없음');
+    return lines.join('\n');
+  }).join('\n\n');
+}
+function updateZoneSelUI(){
+  const selN = zoneBuildings.filter(b => zoneChecked.has(b.id)).length;
+  const n = zoneBuildings.length;
+  $('#zpSelN').textContent = selN;
+  $('#zpAll').checked = n > 0 && selN === n;
+  $('#zpAll').indeterminate = selN > 0 && selN < n;
+}
+function renderZoneList(){
+  const el = $('#zpList'); if (!el) return;
+  const n = zoneBuildings.length;
+  $('#zpCount').textContent = won(n);
+  $('#zpCond').textContent = condSummary();
+  updateZoneSelUI();
+  if (!n){
+    el.innerHTML = `<div class="res-empty">조건에 맞는 건물이 구역 안에 없습니다.<br>구역을 넓히거나 조건을 완화해 보세요.</div>`;
+    return;
+  }
+  el.innerHTML = zoneBuildings.map(b => {
+    const title = buildingTitle(b);
+    const sub = zoneItemSub(b);
+    const phones = phoneRows(b);
+    const phHtml = phones.length
+      ? phones.map(p => `<div class="zi-ph-row"><span class="zi-num"><span class="lb">${esc(p.label)}</span>${esc(p.number)}</span><button type="button" class="mini zi-copy" data-copy="${esc(p.number)}">복사</button></div>`).join('')
+      : `<div class="zi-num" style="color:#a9b1ba;font-size:12px;font-weight:600">등록된 번호 없음</div>`;
+    return `<div class="zi" data-zid="${b.id}">
+      <input type="checkbox" class="zi-chk" data-zid="${b.id}" ${zoneChecked.has(b.id) ? 'checked' : ''} aria-label="복사할 항목 선택">
+      <span class="bar" data-k="${b.kind}"></span>
+      <div class="zi-b">
+        <div class="zi-t1"><span class="zi-addr">${esc(b.core)}</span>${title ? `<span class="zi-name">${esc(title)}</span>` : ''}<span class="pill ${b.kind}">${b.kind === 'both' ? '임대인+관리인' : esc(b.kind)}</span></div>
+        ${sub ? `<div class="zi-t2">${esc(sub)}</div>` : ''}
+        <div class="zi-ph">${phHtml}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function updateZonePill(){
+  const pill = $('#zonePill'); if (!pill) return;
+  const show = zoneMode === 'done' && !zonePanelOpen && zonePts.length >= 3;
+  pill.classList.toggle('hidden', !show);
+  if (show) pill.innerHTML = `📐 선택 구역 <b>${zoneBuildings.length}곳</b> · 목록 보기`;
+}
+function measureZonePanel(){
+  requestAnimationFrame(() => {
+    const h = zonePanelOpen ? $('#zonePanel').getBoundingClientRect().height : 0;
+    document.documentElement.style.setProperty('--zone-h', h + 'px');
+    document.body.classList.toggle('zone-open', h > 0);
+  });
+}
+function showZonePanel(){
+  zonePanelOpen = true;
+  $('#zonePanel').classList.add('show');
+  updateZonePill();
+  measureZonePanel();
+}
+function hideZonePanel(){
+  zonePanelOpen = false;
+  $('#zonePanel').classList.remove('show');
+  document.body.classList.remove('zone-open');
+  updateZonePill();
+}
+function clearZoneOverlays(){
+  zoneOverlays.forEach(o => { try{ o.setMap(null); }catch(e){} });
+  zoneOverlays = [];
+}
+function redrawZoneOverlay(){
+  clearZoneOverlays();
+  if (!zonePts.length) return;
+  const path = zonePts.map(p => new kakao.maps.LatLng(p.lat, p.lng));
+  if (zoneMode === 'draw'){
+    if (path.length >= 2){
+      const line = new kakao.maps.Polyline({map: map, path: path, strokeWeight: 3, strokeColor: '#3182f6', strokeOpacity: 0.9, strokeStyle: 'solid'});
+      zoneOverlays.push(line);
+    }
+    zonePts.forEach((p, i) => {
+      const dot = new kakao.maps.CustomOverlay({
+        map: map, position: new kakao.maps.LatLng(p.lat, p.lng), xAnchor: 0.5, yAnchor: 0.5,
+        content: `<div class="zdot${i === 0 ? ' first' : ''}">${i + 1}</div>`
+      });
+      zoneOverlays.push(dot);
+    });
+  }
+  if (path.length >= 3){
+    const poly = new kakao.maps.Polygon({
+      map: map, path: path,
+      strokeWeight: 3, strokeColor: '#3182f6', strokeOpacity: zoneMode === 'done' ? 0.95 : 0.6, strokeStyle: 'solid',
+      fillColor: '#3182f6', fillOpacity: zoneMode === 'done' ? 0.13 : 0.08
+    });
+    zoneOverlays.push(poly);
+  }
+}
+function updateZoneDrawUI(){
+  $('#zbDone').disabled = zonePts.length < 3;
+  $('#zbMsg').textContent = `지도를 탭해 꼭짓점을 찍으세요 (3점 이상) · 현재 ${zonePts.length}점`;
+}
+function startZoneDraw(edit){
+  if (zoneMode === 'draw' && !edit) return;
+  closeSheet();
+  if (!edit){
+    zonePts = []; zoneChecked = new Set(); zoneBuildings = [];
+  }
+  zoneMode = 'draw';
+  hideZonePanel();
+  $('#btnZone').classList.add('on');
+  $('#zoneBar').classList.remove('hidden');
+  $('#map').classList.add('zone-draw');
+  clusterer.clear();
+  updateZoneDrawUI();
+  redrawZoneOverlay();
+  positionResultsPanel();
+}
+function addZonePoint(latLng){
+  if (zoneMode !== 'draw' || !latLng) return;
+  zonePts.push({lat: latLng.getLat(), lng: latLng.getLng()});
+  updateZoneDrawUI();
+  redrawZoneOverlay();
+}
+function undoZonePoint(){
+  if (zoneMode !== 'draw' || !zonePts.length) return;
+  zonePts.pop();
+  updateZoneDrawUI();
+  redrawZoneOverlay();
+}
+function finishZone(){
+  if (zonePts.length < 3){ toast('꼭짓점을 3개 이상 찍어 주세요'); return; }
+  zoneMode = 'done';
+  $('#zoneBar').classList.add('hidden');
+  $('#map').classList.remove('zone-draw');
+  redrawZoneOverlay();
+  applyFilter();
+  showZonePanel();
+}
+function clearZone(){
+  zoneMode = null;
+  zonePts = []; zoneBuildings = []; zoneChecked = new Set(); zonePanelOpen = false;
+  clearZoneOverlays();
+  $('#zoneBar').classList.add('hidden');
+  $('#map').classList.remove('zone-draw');
+  $('#btnZone').classList.remove('on');
+  $('#zonePanel').classList.remove('show');
+  document.body.classList.remove('zone-open');
+  updateZonePill();
+  applyFilter();
 }
 
 function measureSheet(){
