@@ -590,6 +590,7 @@ let zoneOverlays = [];      // kakao overlays (polygon/polyline/dots)
 let zoneBuildings = [];     // 선택 구역 안 + 조건 일치 건물
 let zoneChecked = new Set();// 복사할 항목 체크
 let zonePanelOpen = false;
+let lastZoneAdd = 0, lastZonePt = null;
 
 const $ = s => document.querySelector(s);
 const won = n => n.toLocaleString('ko-KR');
@@ -1409,6 +1410,7 @@ function redrawZoneOverlay(){
   if (zoneMode === 'draw'){
     if (path.length >= 2){
       const line = new kakao.maps.Polyline({map: map, path: path, strokeWeight: 3, strokeColor: '#3182f6', strokeOpacity: 0.9, strokeStyle: 'solid'});
+      try { kakao.maps.event.addListener(line, 'click', e => { if (zoneMode === 'draw' && e.latLng) addZonePoint(e.latLng); }); } catch(e){}
       zoneOverlays.push(line);
     }
     zonePts.forEach((p, i) => {
@@ -1425,6 +1427,9 @@ function redrawZoneOverlay(){
       strokeWeight: 3, strokeColor: '#3182f6', strokeOpacity: zoneMode === 'done' ? 0.95 : 0.6, strokeStyle: 'solid',
       fillColor: '#3182f6', fillOpacity: zoneMode === 'done' ? 0.13 : 0.08
     });
+    if (zoneMode === 'draw'){
+      try { kakao.maps.event.addListener(poly, 'click', e => { if (zoneMode === 'draw' && e.latLng) addZonePoint(e.latLng); }); } catch(e){}
+    }
     zoneOverlays.push(poly);
   }
 }
@@ -1450,7 +1455,12 @@ function startZoneDraw(edit){
 }
 function addZonePoint(latLng){
   if (zoneMode !== 'draw' || !latLng) return;
-  zonePts.push({lat: latLng.getLat(), lng: latLng.getLng()});
+  const la = latLng.getLat(), ln = latLng.getLng();
+  // 같은 탭이 지도 클릭과 도형 클릭으로 중복 발생할 수 있어 250ms 내 같은 좌표는 한 번만 추가
+  const now = Date.now();
+  if (lastZonePt && now - lastZoneAdd < 250 && Math.abs(la - lastZonePt.lat) < 1e-7 && Math.abs(ln - lastZonePt.lng) < 1e-7) return;
+  lastZoneAdd = now; lastZonePt = {lat: la, lng: ln};
+  zonePts.push({lat: la, lng: ln});
   updateZoneDrawUI();
   redrawZoneOverlay();
 }
