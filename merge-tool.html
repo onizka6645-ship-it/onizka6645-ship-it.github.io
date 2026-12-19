@@ -21,7 +21,7 @@ function core(a){const m=String(a||'').match(/([가-힣]+동(?:\d+가)?)\s*(\d+(
 function normKey(s){
  const orig=String(s||'').trim();
  const dm=orig.match(/([가-힣]+동(?:\d+가)?)\s*(\d+(?:-\d+)?)/);
- if(dm){let dong=dm[1].replace(/동\d+가$/,'동');return dong+dm[2];}
+ if(dm){let dong=dm[1].replace(/^[가-힣]+구(?=[가-힣]+동)/,'').replace(/동\d+가$/,'동');return dong+dm[2];}
  let t=orig.replace(/\s+/g,'');
  t=t.replace(/^서울특별시/,'').replace(/^서울/,'');
  // district prefix before dong: 강남구역삼동622-11 -> 역삼동622-11
@@ -43,7 +43,6 @@ function altKeys(s){
  return [...out];
 }
 function mainKey(s){const k=normKey(s);const m=k.match(/^([가-힣]+동)(\d+)(?:-\d+)?$/);return m?m[1]+m[2]:null;}
-}
 function kindOf(role){const r=String(role||'');const a=r.includes('임대인'),b=r.includes('관리인');return a&&b?'both':(b?'관리인':'임대인');}
 function parsePhones(phone){return String(phone||'').split('/').map(s=>s.trim()).filter(Boolean).map(seg=>{
  const m=seg.match(/^([^\d]+?)\s*([\d][\d\-]*)$/);
@@ -101,10 +100,13 @@ $('#run').addEventListener('click',async()=>{
   for(const c of contacts){if(existOf.has(c))continue;const mk=mainKey(c.address);if(!mk)continue;
     const cand=data.buildings.find(b=>!matched.has(b)&&mainKey(b.core||'')===mk&&!/\d+-\d+/.test(String(b.core||'')));
     if(cand){existOf.set(c,cand);matched.add(cand);log('본번 매칭: '+core(c.address)+' -> '+cand.core);}}
+  const processed=new Set();
   for(const c of contacts){
    const k=core(c.address);
    const phones=parsePhones(c.phone);
    const exist=existOf.get(c)||null;
+   if(exist&&processed.has(exist)){log('같은 건물 중복 매칭 건너뜀: '+k);continue;}
+   if(exist)processed.add(exist);
    if(exist){
      const existNums=new Set(); let existNotes=[];
      for(const ct of (exist.contacts||[])){existNotes.push(ct.note||'');for(const p of (ct.phones||[]))existNums.add(digits(p.number));}
