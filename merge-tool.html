@@ -114,11 +114,7 @@ $('#run').addEventListener('click',async()=>{
      const sameNums=existNums.size===newNums.size&&[...newNums].every(n=>existNums.has(n));
      const sameNote=existNotes.join(' / ')===String(c.name||'')||existNotes.includes(c.name);
      if(sameNums&&!sameNote)noteDiff++;
-     if(sameNums&&!sameNote&&(exist.contacts||[]).length===1){
-       exist.contacts=[{label:kindOf(c.role),note:c.name||'',reg:c.reg_date||'',memo:c.memo||'',phones}];
-       exist.kind=kindOf(c.role); updated++;
-     }
-     else if(sameNums){unchanged++;}
+     if(sameNums){unchanged++;}
      else{
        exist.contacts=[{label:kindOf(c.role),note:c.name||'',reg:c.reg_date||'',memo:c.memo||'',phones}];
        exist.kind=kindOf(c.role);
