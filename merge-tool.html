@@ -19,7 +19,10 @@ async function derive(pw,salt,usage){const base=await crypto.subtle.importKey('r
  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,usage);}
 function core(a){const m=String(a||'').match(/([가-힣]+동(?:\d+가)?)\s*(\d+(?:-\d+)?)/);return m?m[1]+' '+m[2]:String(a||'').replace(/\s+/g,'');}
 function normKey(s){
- let t=String(s||'').replace(/\s+/g,'');
+ const orig=String(s||'').trim();
+ const dm=orig.match(/([가-힣]+동(?:\d+가)?)\s*(\d+(?:-\d+)?)/);
+ if(dm){let dong=dm[1].replace(/동\d+가$/,'동');return dong+dm[2];}
+ let t=orig.replace(/\s+/g,'');
  t=t.replace(/^서울특별시/,'').replace(/^서울/,'');
  // district prefix before dong: 강남구역삼동622-11 -> 역삼동622-11
  t=t.replace(/^[가-힣]+구(?=[가-힣]+동)/,'');
@@ -38,6 +41,8 @@ function altKeys(s){
  // road address: 서초구서초중앙로18길29 -> also 서초구서초중앙로18
  const r=k.match(/^(.*로\d+)길\d+$/); if(r)out.add(r[1]);
  return [...out];
+}
+function mainKey(s){const k=normKey(s);const m=k.match(/^([가-힣]+동)(\d+)(?:-\d+)?$/);return m?m[1]+m[2]:null;}
 }
 function kindOf(role){const r=String(role||'');const a=r.includes('임대인'),b=r.includes('관리인');return a&&b?'both':(b?'관리인':'임대인');}
 function parsePhones(phone){return String(phone||'').split('/').map(s=>s.trim()).filter(Boolean).map(seg=>{
@@ -61,6 +66,7 @@ async function geocodeAny(c,k){
  for(const d of ['서울특별시 강남구 ','서울특별시 서초구 ','서울특별시 송파구 ','서울특별시 영등포구 ','서울특별시 성동구 ']){
    r=await geocode(d+k); if(r)return r;}
  r=await keyword(k); if(r)return r;
+ for(const d of ['강남구 ','서초구 ','송파구 ','영등포구 ','성동구 ']){r=await keyword(d+k); if(r)return r;}
  r=await keyword(c.address); if(r)return r;
  return null;}
 $('#run').addEventListener('click',async()=>{
@@ -89,11 +95,16 @@ $('#run').addEventListener('click',async()=>{
   let added=0,updated=0,unchanged=0,noteDiff=0; const fallback=[]; const addedCores=[];
   let maxId=Math.max(0,...data.buildings.map(b=>Number(b.id)||0));
   const matched=new Set();
+  // pass 1 exact, pass 2 main-lot only (e.g. map 역삼동 723 vs app 역삼동 723-14)
+  const existOf=new Map();
+  for(const c of contacts){for(const kk of altKeys(c.address)){if(byCore.has(kk)){existOf.set(c,byCore.get(kk));matched.add(byCore.get(kk));break;}}}
+  for(const c of contacts){if(existOf.has(c))continue;const mk=mainKey(c.address);if(!mk)continue;
+    const cand=data.buildings.find(b=>!matched.has(b)&&mainKey(b.core||'')===mk&&!/\d+-\d+/.test(String(b.core||'')));
+    if(cand){existOf.set(c,cand);matched.add(cand);log('본번 매칭: '+core(c.address)+' -> '+cand.core);}}
   for(const c of contacts){
    const k=core(c.address);
    const phones=parsePhones(c.phone);
-   let exist=null; for(const kk of altKeys(c.address)){if(byCore.has(kk)){exist=byCore.get(kk);break;}}
-   if(exist)matched.add(exist);
+   const exist=existOf.get(c)||null;
    if(exist){
      const existNums=new Set(); let existNotes=[];
      for(const ct of (exist.contacts||[])){existNotes.push(ct.note||'');for(const p of (ct.phones||[]))existNums.add(digits(p.number));}
@@ -115,8 +126,11 @@ $('#run').addEventListener('click',async()=>{
        district=a.region_2depth_name||''; dong=a.region_3depth_name||dong;
        bname=(g.road_address&&g.road_address.building_name)||'';
      }else{
-       const same=data.buildings.filter(b=>b.dong===dong&&b.lat&&b.lng);
-       if(same.length){lat=same.reduce((s,b)=>s+b.lat,0)/same.length;lng=same.reduce((s,b)=>s+b.lng,0)/same.length;}
+       const mainNum=parseInt((k.match(/\d+/)||['0'])[0],10);
+       const same=data.buildings.filter(b=>b.dong===dong&&b.lat&&b.lng)
+         .map(b=>({b,d:Math.abs(parseInt(((String(b.core||'').match(/\d+/)||['9999'])[0]),10)-mainNum)}))
+         .sort((x,y)=>x.d-y.d);
+       if(same.length){lat=same[0].b.lat;lng=same[0].b.lng;log('근사 좌표 기준: '+k+' <- '+same[0].b.core);}
        else{lat=37.4979;lng=127.0276;}
        approx=true; fallback.push(k);
      }
