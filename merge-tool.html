@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>지도 데이터 병합 도구</title>
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=e3bacc9c3b700bed76170e3d38db7be0&libraries=services&autoload=false"></script>
+<style>body{font-family:sans-serif;margin:40px;line-height:1.7}button{font-size:16px;padding:10px 20px;margin:8px 0}#status{white-space:pre-wrap;background:#f4f6f8;padding:16px;border-radius:8px}</style>
+</head><body>
+<h2>지도 데이터 병합 도구</h2>
+<p>1. contacts.json 파일을 선택하세요. 2. 병합 실행을 누르세요. 3. 완료 후 다운로드 버튼을 누르세요.</p>
+<input type="file" id="file" accept=".json"><br>
+<button id="run">병합 실행</button><br>
+<button id="dl" disabled>data.enc.json 다운로드</button>
+<div id="status">준비 중…</div>
+<script>
+const $=s=>document.querySelector(s);
+const log=m=>{$('#status').textContent+= '\n'+m;};
+let outBlob=null;
+function b64buf(b64){const bin=atob(b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer;}
+function bufb64(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s);}
+async function derive(pw,salt,usage){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,usage);}
+function core(a){const m=String(a||'').match(/([가-힣]+동(?:\d+가)?)\s*(\d+(?:-\d+)?)/);return m?m[1]+' '+m[2]:String(a||'').replace(/\s+/g,'');}
+function kindOf(role){const r=String(role||'');const a=r.includes('임대인'),b=r.includes('관리인');return a&&b?'both':(b?'관리인':'임대인');}
+function parsePhones(phone){return String(phone||'').split('/').map(s=>s.trim()).filter(Boolean).map(seg=>{
+ const m=seg.match(/^([^\d]+?)\s*([\d][\d\-]*)$/);
+ if(m)return{label:m[1].trim().replace(/\(여\)/,''),number:m[2].trim()};
+ const n=seg.match(/[\d][\d\-]*/);return{label:'',number:n?n[0]:seg};});}
+function digits(s){return String(s||'').replace(/[^0-9]/g,'');}
+function geocode(addr){return new Promise(res=>{
+ try{const g=new kakao.maps.services.Geocoder();
+  g.addressSearch(addr,(result,status)=>{
+   if(status===kakao.maps.services.Status.OK&&result[0])res(result[0]);else res(null);});
+ }catch(e){res(null);}});}
+async function geocodeAny(c,k){
+ let r=await geocode(c.address); if(r)return r;
+ r=await geocode(k); if(r)return r;
+ // try with likely districts
+ for(const d of ['서울특별시 강남구 ','서울특별시 서초구 ','서울특별시 송파구 ']){
+   r=await geocode(d+k); if(r)return r;}
+ return null;}
+$('#run').addEventListener('click',async()=>{
+ try{
+  $('#status').textContent='시작';
+  const pw=localStorage.getItem('onerealty.pw.v1');
+  if(!pw){log('저장된 지도 비밀번호가 없습니다. 지도 사이트에서 먼저 잠금을 풀고 다시 오세요.');return;}
+  const f=$('#file').files[0]; if(!f){log('contacts.json 파일을 먼저 선택하세요.');return;}
+  const contacts=JSON.parse(await f.text());
+  log('앱 연락처 '+contacts.length+'건 읽음');
+  const res=await fetch('/onerealty-map/data.enc.json',{cache:'no-store'});
+  if(!res.ok)throw new Error('data.enc.json 불러오기 실패 '+res.status);
+  const enc=await res.json();
+  const key=await derive(pw,b64buf(enc.salt),['decrypt']);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64buf(enc.iv)},key,b64buf(enc.ct));
+  const data=JSON.parse(new TextDecoder().decode(plain));
+  const beforeB=data.buildings.length, beforeC=data.contacts_total;
+  log('기존 지도 건물 '+beforeB+' / 연락처 '+beforeC+' / built '+(data.built||''));
+  await new Promise(r=>kakao.maps.load(r));
+  const byCore=new Map();
+  for(const b of data.buildings){const k=core(b.core||b.addr); if(!byCore.has(k))byCore.set(k,b);}
+  let added=0,updated=0,unchanged=0; const fallback=[]; const addedCores=[];
+  let maxId=Math.max(0,...data.buildings.map(b=>Number(b.id)||0));
+  const appCores=new Set();
+  for(const c of contacts){
+   const k=core(c.address); appCores.add(k);
+   const phones=parsePhones(c.phone);
+   const exist=byCore.get(k);
+   if(exist){
+     const existNums=new Set(); let existNotes=[];
+     for(const ct of (exist.contacts||[])){existNotes.push(ct.note||'');for(const p of (ct.phones||[]))existNums.add(digits(p.number));}
+     const newNums=new Set(phones.map(p=>digits(p.number)));
+     const sameNums=existNums.size===newNums.size&&[...newNums].every(n=>existNums.has(n));
+     const sameNote=existNotes.join(' / ')===String(c.name||'')||existNotes.includes(c.name);
+     if(sameNums&&sameNote){unchanged++;}
+     else{
+       exist.contacts=[{label:kindOf(c.role),note:c.name||'',reg:c.reg_date||'',memo:c.memo||'',phones}];
+       exist.kind=kindOf(c.role);
+       updated++;
+     }
+   }else{
+     const g=await geocodeAny(c,k);
+     let lat,lng,addr=c.address,district='',dong=k.split(' ')[0],bname='',approx=false;
+     if(g){lat=parseFloat(g.y);lng=parseFloat(g.x);
+       const a=g.address||{}; addr=g.address_name||c.address;
+       district=a.region_2depth_name||''; dong=a.region_3depth_name||dong;
+       bname=(g.road_address&&g.road_address.building_name)||'';
+     }else{
+       const same=data.buildings.filter(b=>b.dong===dong&&b.lat&&b.lng);
+       if(same.length){lat=same.reduce((s,b)=>s+b.lat,0)/same.length;lng=same.reduce((s,b)=>s+b.lng,0)/same.length;}
+       else{lat=37.4979;lng=127.0276;}
+       approx=true; fallback.push(k);
+     }
+     const nb={id:++maxId,core:k,addr,bname,district,dong,lat,lng,kind:kindOf(c.role),
+       contacts:[{label:kindOf(c.role),note:c.name||'',reg:c.reg_date||'',memo:c.memo||'',phones}]};
+     if(approx)nb.approx=true;
+     data.buildings.push(nb); byCore.set(k,nb); added++; addedCores.push(k);
+   }
+  }
+  const mapOnly=[...byCore.keys()].filter(k=>!appCores.has(k));
+  data.contacts_total=data.buildings.reduce((s,b)=>s+((b.contacts||[]).length),0);
+  const now=new Date(Date.now()+9*3600*1000);
+  data.built=now.toISOString().slice(0,19)+'+09:00';
+  log('추가 '+added+'건: '+addedCores.join(', '));
+  log('수정 '+updated+'건 / 그대로 '+unchanged+'건 / 지도에만 있어 유지 '+mapOnly.length+'건'+(mapOnly.length?': '+mapOnly.join(', '):''));
+  if(fallback.length)log('좌표 근사 처리: '+fallback.join(', '));
+  log('병합 후 건물 '+data.buildings.length+' / 연락처 '+data.contacts_total);
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ekey=await derive(pw,salt.buffer,['encrypt','decrypt']);
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},ekey,new TextEncoder().encode(JSON.stringify(data)));
+  // verify round-trip
+  const back=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},ekey,ct)));
+  if(back.buildings.length!==data.buildings.length||back.contacts_total!==data.contacts_total)throw new Error('재암호화 검증 실패');
+  log('재암호화 검증 완료');
+  const out='{"v": 1, "kdf": "PBKDF2-SHA256", "iter": 210000, "salt": "'+bufb64(salt.buffer)+'", "iv": "'+bufb64(iv.buffer)+'", "ct": "'+bufb64(ct)+'"}';
+  outBlob=new Blob([out],{type:'application/json'});
+  $('#dl').disabled=false;
+  log('완료. 다운로드 버튼을 누르세요.');
+ }catch(e){log('오류: '+(e&&e.message||e));}
+});
+$('#dl').addEventListener('click',()=>{
+ if(!outBlob)return;
+ const a=document.createElement('a');a.href=URL.createObjectURL(outBlob);a.download='data.enc.json';a.click();
+});
+$('#status').textContent='준비 완료. contacts.json을 선택하고 병합 실행을 누르세요.';
+</script></body></html>
