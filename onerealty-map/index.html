@@ -200,6 +200,7 @@ body.sheet-open .fabs{bottom:calc(var(--sheet-h) + 14px)}
 .sh-addr{font-size:12.5px;color:var(--sub);margin-top:4px;display:flex;align-items:center;gap:5px;letter-spacing:-.2px}
 .sh-addr .cp{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:#f2f4f7;color:#6b7684;flex:none}
 .sh-addr .cp:active{background:#e5e8eb}
+.sh-road{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:11.5px;font-weight:750;color:#1b64da;background:#e8f3ff;border-radius:8px;padding:3px 8px;letter-spacing:-.1px;white-space:nowrap}
 .close-x{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#8b95a1;background:#f5f7fa;flex:none}
 .contacts{margin-top:14px;display:flex;flex-direction:column;gap:9px}
 .ct{background:#f7f8fa;border-radius:15px;padding:12px 13px}
@@ -468,6 +469,7 @@ body.zone-open .fabs{bottom:calc(var(--zone-h,0px) + 14px)}
         <div class="flt-chk" style="gap:12px">
           <label class="flt-chk"><input type="checkbox" id="fEv"> E/V 있음</label>
           <label class="flt-chk"><input type="checkbox" id="fLand"> 임대인 직접번호만</label>
+          <label class="flt-chk"><input type="checkbox" id="fMainRd"> 대로변만 (4차선+)</label>
         </div>
         <div class="flt-seg" id="fUse">
           <button type="button" class="sbtn on" data-use="전체">전체</button>
@@ -521,6 +523,7 @@ body.zone-open .fabs{bottom:calc(var(--zone-h,0px) + 14px)}
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A3.5 3.5 0 0 0 3 6.5v6A2.5 2.5 0 0 0 5.5 15"/></svg>
           </button>
         </div>
+        <div class="sh-road hidden" id="shRoad"></div>
       </div>
       <button class="close-x" id="shClose" aria-label="닫기">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -583,7 +586,7 @@ let districtOn = false;
 /* ---------- 건축물대장 조건 필터 / 구역 선택 상태 ---------- */
 const PY = 3.305785;   // 1평 = 3.305785㎡
 const F = { minF:null, maxF:null, incB:false, minA:null, maxA:null,
-            aprMin:null, aprMax:null, ev:false, landPhone:false, use:'전체', inView:false };
+            aprMin:null, aprMax:null, ev:false, landPhone:false, mainRd:false, use:'전체', inView:false };
 let zoneMode = null;        // null | 'draw' | 'done'
 let zonePts = [];           // [{lat, lng}]
 let zoneOverlays = [];      // kakao overlays (polygon/polyline/dots)
@@ -849,7 +852,7 @@ function buildMarkers(){
 
 function anyFilterActive(){
   return ['minF','maxF','minA','maxA','aprMin','aprMax'].some(k => F[k] !== null)
-    || F.incB || F.ev || F.landPhone || F.inView || F.use !== '전체'
+    || F.incB || F.ev || F.landPhone || F.mainRd || F.inView || F.use !== '전체'
     || dongFilter !== '전체' || distFilter !== '전체' || roleFilter !== '전체';
 }
 function passConditions(b, bounds){
@@ -857,6 +860,7 @@ function passConditions(b, bounds){
   if (distFilter !== '전체') { if (distFilter === '그 외' ? ['강남구','서초구'].includes(b.district) : b.district !== distFilter) return false; }
   if (dongFilter !== '전체' && b.dong !== dongFilter) return false;
   if (F.inView && bounds && !bounds.contain(new kakao.maps.LatLng(b.lat, b.lng))) return false;
+  if (F.mainRd && !(b.mr && b.mr[0])) return false;
   return matchLedger(b).ok;
 }
 function applyFilter(){
@@ -912,6 +916,7 @@ function readFilters(){
   F.minA = numOrNull($('#fMinA').value); F.maxA = numOrNull($('#fMaxA').value);
   F.aprMin = numOrNull($('#fMinY').value); F.aprMax = numOrNull($('#fMaxY').value);
   F.ev = $('#fEv').checked; F.landPhone = $('#fLand').checked;
+  F.mainRd = $('#fMainRd').checked;
   F.inView = $('#fInView').checked;
   syncYearQuick();
 }
@@ -931,6 +936,7 @@ function condSummary(){
   if (F.aprMin !== null || F.aprMax !== null) p.push(rangeText(F.aprMin, F.aprMax, '년'));
   if (F.ev) p.push('E/V 있음');
   if (F.landPhone) p.push('임대인 직접번호');
+  if (F.mainRd) p.push('대로변(4차선+)');
   if (F.use !== '전체') p.push(F.use);
   if (F.inView) p.push('현재 화면만');
   return p.length ? p.join(' · ') : '조건 없음';
@@ -1066,7 +1072,7 @@ function bindUI(){
     if (!el) return;
     el.addEventListener('input', () => { readFilters(); applyFilter(); });
   });
-  ['#fIncB','#fEv','#fLand','#fInView'].forEach(s => {
+  ['#fIncB','#fEv','#fLand','#fMainRd','#fInView'].forEach(s => {
     const el = $(s);
     if (!el) return;
     el.addEventListener('change', () => { readFilters(); applyFilter(); });
@@ -1095,7 +1101,7 @@ function bindUI(){
   });
   $('#fReset').addEventListener('click', () => {
     ['#fMinF','#fMaxF','#fMinA','#fMaxA','#fMinY','#fMaxY'].forEach(s => $(s).value = '');
-    ['#fIncB','#fEv','#fLand','#fInView'].forEach(s => $(s).checked = false);
+    ['#fIncB','#fEv','#fLand','#fMainRd','#fInView'].forEach(s => $(s).checked = false);
     F.use = '전체';
     [...$('#fUse').children].forEach(c => c.classList.toggle('on', c.dataset.use === '전체'));
     dongFilter = '전체'; setSectorSelect('전체'); buildDongChips();
@@ -1225,6 +1231,11 @@ function openSheet(b, pan){
   $('#shBname').textContent = bn;
   $('#shBname').classList.toggle('hidden', !bn);
   $('#shAddr').textContent = b.addr + (b.approx ? ' (위치 근사)' : '');
+  const shRoadEl = $('#shRoad');
+  if (shRoadEl) {
+    if (b.mr && b.mr[0] && b.mr[1]) { shRoadEl.textContent = `🛣️ ${b.mr[1]} 대로변`; shRoadEl.classList.remove('hidden'); }
+    else shRoadEl.classList.add('hidden');
+  }
   renderSheetLedger(b);
 
   $('#shContacts').innerHTML = b.contacts.map(c => {
