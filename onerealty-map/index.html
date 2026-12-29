@@ -405,6 +405,14 @@ body.zone-open .fabs{bottom:calc(var(--zone-h,0px) + 14px)}
 .cb-btn:active{background:#e5e8eb}
 .cb-btn.primary{background:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(49,130,246,.25)}
 .cb-btn.primary:active{background:var(--blue-dark)}
+.cb-btn.csv{background:var(--blue-soft);color:var(--blue-dark);border:1px solid #cfe0fb}
+.cb-btn.csv:active{background:#d7e7ff}
+.cb-btn.csv.zero{background:#f2f4f7;color:#8b95a1;border-color:#e5e8eb}
+.csv-btn{width:100%;height:36px;margin-top:6px;padding:0 8px;border-radius:10px;background:var(--blue-soft);color:var(--blue-dark);border:1px solid #cfe0fb;font-size:12.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center;gap:4px;transition:background .12s}
+.csv-btn:active{background:#d7e7ff}
+.csv-btn.zero{background:#f2f4f7;color:#8b95a1;border-color:#e5e8eb}
+.cbm-csvbar{padding:8px 16px 0;flex:none}
+.cbm-csvbar .csv-btn{margin-top:0;height:34px}
 body.callsel-open .fabs{bottom:calc(var(--callbar-h, 0px) + 12px)}
 body.callsel-open #zonePill{display:none}
 body.callsel-open #toast{bottom:calc(var(--callbar-h, 0px) + 22px + env(safe-area-inset-bottom))}
@@ -564,6 +572,7 @@ body.callsel-open #toast{bottom:calc(var(--callbar-h, 0px) + 22px + env(safe-are
       <button type="button" class="zone-btn" id="btnBlocks" aria-pressed="false">🟦 콜 체크 블록</button>
       <button type="button" class="zone-btn" id="btnZone">📐 구역 선택</button>
     </div>
+    <button type="button" class="csv-btn zero" id="btnCsvTop" title="선택한 블록의 주소·연락처를 엑셀(CSV)로 다운로드">📥 엑셀(CSV) 다운로드 (0동)</button>
    </div>
   </div>
 
@@ -661,6 +670,9 @@ body.callsel-open #toast{bottom:calc(var(--callbar-h, 0px) + 22px + env(safe-are
     <button type="button" class="cb-btn" id="cbAll">전체 연락처 보기</button>
     <button type="button" class="cb-btn" id="cbMain">대로변만 연락처</button>
   </div>
+  <div class="cb-acts">
+    <button type="button" class="cb-btn csv zero" id="cbCsv" title="현재 목록을 엑셀(CSV)로 다운로드">📥 엑셀(CSV) 다운로드 (0동)</button>
+  </div>
 </div>
 
 <!-- ============ 선택 블록 연락처 모달 ============ -->
@@ -674,6 +686,9 @@ body.callsel-open #toast{bottom:calc(var(--callbar-h, 0px) + 22px + env(safe-are
       <button type="button" class="mini call" id="cbmCopyAll">전체 복사</button>
       <button type="button" class="mini" id="cbmClose">닫기</button>
     </div>
+  </div>
+  <div class="cbm-csvbar">
+    <button type="button" class="csv-btn" id="cbmCsv" title="지금 목록을 엑셀(CSV)로 다운로드">📥 엑셀(CSV) 다운로드 (0동)</button>
   </div>
   <div class="cbm-dirs hidden" id="cbmDirs" role="group" aria-label="대로변 도로명 필터"></div>
   <div class="cbm-excl hidden" id="cbmExcl"></div>
@@ -967,6 +982,7 @@ function start(){
     cbMigrateLegacyDates();
     buildBlocks();
     buildBlockStats();
+    updateCsvButtons();
     applyFilter();
     positionResultsPanel();
     window.addEventListener('resize', positionResultsPanel);
@@ -1922,7 +1938,7 @@ function toggleBlocks(){
   $('#btnBlocks').classList.toggle('on', blocksOn);
   $('#btnBlocks').setAttribute('aria-pressed', String(blocksOn));
   if (!blocksOn && blockSel.size){
-    const ids = [...blockSel]; blockSel.clear(); ids.forEach(refreshBlock); clearAllBlockEdges(); renderCallBar(); refreshCbModalIfOpen();
+    const ids = [...blockSel]; blockSel.clear(); cbRoadSel.clear(); ids.forEach(refreshBlock); clearAllBlockEdges(); renderCallBar(); refreshCbModalIfOpen();
   }
   refreshBlockVisibility();
   updateMenuDot();
@@ -1932,6 +1948,7 @@ function toggleBlockSel(id){
   if (zoneMode === 'draw' || !blocksOn) return;
   if (blockSel.has(id)){ blockSel.delete(id); removeBlockEdges(id); }
   else { blockSel.add(id); addBlockEdges(id); }
+  cbRoadSel.clear();
   refreshBlock(id);
   updateBlockLabelVis();
   renderCallBar();
@@ -1969,6 +1986,7 @@ function renderCallBar(){
     $('#cbSub').textContent = `건물 ${won(ls.all.length)}곳 · 대로변 ${won(ls.main.length)}곳`;
     $('#cbNames').textContent = CALL_BLOCKS.filter(b => blockSel.has(b.id)).map(b => b.name).join(' · ');
   }
+  updateCsvButtons();
   updateMenuDot();
   measureCallBar();
 }
@@ -2023,6 +2041,79 @@ function cbRowSub(b){
 function cbVisibleList(){
   if (!cbModalMain || !cbRoadSel.size) return cbModalList;
   return cbModalList.filter(b => cbRoadSel.has(cbRoadOf(b)));
+}
+/* ---------- 엑셀(CSV) 다운로드 ---------- */
+function csvModeText(){
+  if (!cbModalMain) return '전체';
+  if (cbRoadSel.size === 1) return '대로변 ' + [...cbRoadSel][0];
+  if (cbRoadSel.size > 1) return '대로변 ' + cbRoadSel.size + '개 도로';
+  return '대로변';
+}
+function csvTargetInfo(){
+  const ls = cbSelectedLists();
+  const ids = cbModalMain ? ls.main : ls.all;
+  let list = ids.map(id => markers.get(id)).filter(Boolean).map(m => m.b);
+  if (cbModalMain && cbRoadSel.size) list = list.filter(b => cbRoadSel.has(cbRoadOf(b)));
+  return { list, mode: csvModeText() };
+}
+function csvBtnLabel(info, short){
+  if (!blockSel.size) return '📥 엑셀(CSV) 다운로드 (0동)';
+  const n = won(info.list.length) + '동';
+  return short ? `📥 CSV · ${info.mode} (${n})` : `📥 엑셀(CSV) 다운로드 · ${info.mode} (${n})`;
+}
+function updateCsvButtons(){
+  const has = blockSel.size > 0 && !!ALL;
+  const info = has ? csvTargetInfo() : { list: [], mode: '전체' };
+  const top = $('#btnCsvTop'), cb = $('#cbCsv'), cm = $('#cbmCsv');
+  if (top){ top.textContent = csvBtnLabel(info, false); top.classList.toggle('zero', !has); }
+  if (cb){ cb.textContent = csvBtnLabel(info, false); cb.classList.toggle('zero', !has); }
+  if (cm){ cm.textContent = csvBtnLabel(info, true); cm.classList.toggle('zero', !has); }
+}
+function csvCell(v){
+  const s = (v == null) ? '' : String(v);
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function csvBuild(list){
+  const out = [['No','지번주소','도로명','건물명','연락처','관계','이름','메모'].map(csvCell).join(',')];
+  list.forEach((b, idx) => {
+    const no = idx + 1;
+    const addr = b.addr || b.core || '';
+    const road = (b.mr && b.mr[1]) ? b.mr[1] : '';
+    const bname = buildingTitle(b) || '';
+    const contacts = b.contacts || [];
+    let wrote = false;
+    contacts.forEach(c => {
+      const name = c.display || c.note || '';
+      const memo = c.memo || '';
+      const phones = (c.phones || []).filter(p => p && p.number);
+      if (!phones.length){
+        out.push([no, addr, road, bname, '', c.role || '', name, memo].map(csvCell).join(','));
+        wrote = true;
+        return;
+      }
+      phones.forEach(p => {
+        out.push([no, addr, road, bname, p.number || '', p.label || c.role || '', name, memo].map(csvCell).join(','));
+        wrote = true;
+      });
+    });
+    if (!wrote) out.push([no, addr, road, bname, '', '', '', ''].map(csvCell).join(','));
+  });
+  return '\uFEFF' + out.join('\r\n') + '\r\n';
+}
+function csvDownload(){
+  if (!ALL){ toast('잠금을 해제해야 연락처를 내려받을 수 있습니다'); return; }
+  if (!blockSel.size){ toast('먼저 지도에서 블록을 선택해 주세요'); return; }
+  const info = csvTargetInfo();
+  if (!info.list.length){ toast('다운로드할 건물이 없습니다'); return; }
+  const csv = csvBuild(info.list);
+  const fname = `연락처지도_${cbTodayStr().replace(/-/g,'')}_${blockSel.size}블록_${info.list.length}동.csv`;
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = fname;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  toast(`${fname} 다운로드`);
 }
 function cbRoadOrder(){
   // 선택 블록의 4변 도로명을 먼저(블록 순서대로 북→남→서→동), 그다음 내부 대로변은 많은 순
@@ -2086,6 +2177,7 @@ function renderCbModal(){
   const el = $('#cbmList');
   const vis = cbVisibleList();
   cbModalVisible = vis;
+  updateCsvButtons();
   $('#cbmTitle').textContent = cbModalMain ? '대로변 연락처' : '전체 연락처';
   $('#cbmCount').textContent = won(vis.length);
   const selRoads = [...cbRoadSel];
@@ -2151,9 +2243,12 @@ $('#btnPinToggle').addEventListener('click', () => {
 $('#btnBlocks').addEventListener('click', toggleBlocks);
 $('#cbClear').addEventListener('click', () => {
   if (!blockSel.size) return;
-  const ids = [...blockSel]; blockSel.clear(); ids.forEach(refreshBlock); clearAllBlockEdges(); renderCallBar(); refreshCbModalIfOpen();
+  const ids = [...blockSel]; blockSel.clear(); cbRoadSel.clear(); ids.forEach(refreshBlock); clearAllBlockEdges(); renderCallBar(); refreshCbModalIfOpen();
   toast('블록 선택을 초기화했습니다');
 });
+$('#btnCsvTop').addEventListener('click', csvDownload);
+$('#cbCsv').addEventListener('click', csvDownload);
+$('#cbmCsv').addEventListener('click', csvDownload);
 $('#cbToday').addEventListener('click', () => {
   if (!blockSel.size) return;
   const t = cbTodayStr();
