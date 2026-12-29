@@ -106,6 +106,23 @@ a{color:inherit;text-decoration:none}
   position:absolute;left:12px;right:auto;top:calc(12px + env(safe-area-inset-top));z-index:20;
   width:min(540px, calc(100vw - 24px));margin:0;
 }
+body.menu-collapsed .topbar{display:none}
+.tb-fold{
+  height:28px;padding:0 9px;border-radius:9px;background:#f2f4f7;color:#4e5968;flex:none;
+  font-size:11.5px;font-weight:750;letter-spacing:-.2px;white-space:nowrap;display:inline-flex;align-items:center;
+}
+.tb-fold:active{background:#e5e8eb}
+.menu-pill{
+  position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));z-index:22;
+  height:36px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.97);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow-card);
+  border:1px solid rgba(23,31,42,.06);display:inline-flex;align-items:center;gap:6px;
+  font-size:12.5px;font-weight:750;color:#333d4b;letter-spacing:-.2px;white-space:nowrap;
+}
+.menu-pill:active{background:#f2f4f7}
+.menu-pill.hidden{display:none}
+.mp-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(49,130,246,.16);display:none}
+.mp-dot.on{display:inline-block}
 .panel{
   background:rgba(255,255,255,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-radius:18px;box-shadow:var(--shadow-card);padding:6px 10px 7px;
@@ -404,6 +421,19 @@ body.callsel-open #toast{bottom:calc(var(--callbar-h, 0px) + 22px + env(safe-are
 .cbm-actions .mini{height:30px;font-size:11.5px;padding:0 9px}
 .cbm-list{overflow:auto;padding:4px 10px 14px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .cbm-list .zi{cursor:pointer}
+.cbm-dirs{display:flex;gap:5px;padding:8px 16px 8px;overflow-x:auto;scrollbar-width:none;flex:none;border-bottom:1px solid var(--line2)}
+.cbm-dirs::-webkit-scrollbar{display:none}
+.cbm-dirs.hidden{display:none}
+.dir-chip{height:30px;padding:0 10px;border-radius:999px;background:#f2f4f7;color:#4e5968;font-size:12px;font-weight:750;letter-spacing:-.2px;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:4px}
+.dir-chip:active{background:#e5e8eb}
+.dir-chip .dc-n{font-size:10.5px;font-weight:700;color:#8b95a1;margin-left:1px}
+.dir-chip.on{background:var(--ink);color:#fff}
+.dir-chip.on .dc-n{color:rgba(255,255,255,.78)}
+.dir-badge{font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;letter-spacing:-.1px;white-space:nowrap;flex:none}
+.dir-badge.db-N{background:#e8f3ff;color:#1b64da}
+.dir-badge.db-S{background:#e8f8f0;color:#08874c}
+.dir-badge.db-W{background:#fff3e0;color:#b45309}
+.dir-badge.db-E{background:#f3ecff;color:#6b28d9}
 @media (min-width:640px){
   .cbm-list{padding-left:16px;padding-right:16px}
 }
@@ -452,6 +482,7 @@ body.callsel-open #toast{bottom:calc(var(--callbar-h, 0px) + 22px + env(safe-are
       <button class="icon-btn hidden" id="qClear" aria-label="지우기">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
+      <button type="button" class="tb-fold" id="tbCollapse" aria-label="메뉴 접기" title="메뉴 접기">▲ 접기</button>
     </div>
     <div class="chips" id="chips">
       <button class="chip on" data-role="전체"><span class="dot" style="background:#191f28"></span>전체</button>
@@ -535,6 +566,8 @@ body.callsel-open #toast{bottom:calc(var(--callbar-h, 0px) + 22px + env(safe-are
     </div>
    </div>
   </div>
+
+  <button type="button" id="menuPill" class="menu-pill hidden" aria-label="메뉴 펼치기">🔍 메뉴 펼치기 ▼<span class="mp-dot" id="menuDot"></span></button>
 
   <div class="zone-bar hidden" id="zoneBar">
     <div class="zb-msg" id="zbMsg">지도를 탭해 꼭짓점을 찍으세요 (3점 이상)</div>
@@ -633,7 +666,7 @@ body.callsel-open #toast{bottom:calc(var(--callbar-h, 0px) + 22px + env(safe-are
 <!-- ============ 선택 블록 연락처 모달 ============ -->
 <div id="cbModal" aria-hidden="true">
   <div class="cbm-head">
-    <div class="cbm-title">선택 블록 연락처 <b id="cbmCount">0</b>곳
+    <div class="cbm-title"><span id="cbmTitle">선택 블록 연락처</span> <b id="cbmCount">0</b>곳
       <span class="cbm-sub" id="cbmCond"></span>
       <span class="cbm-sub cbm-names" id="cbmNames"></span>
     </div>
@@ -641,6 +674,13 @@ body.callsel-open #toast{bottom:calc(var(--callbar-h, 0px) + 22px + env(safe-are
       <button type="button" class="mini call" id="cbmCopyAll">전체 복사</button>
       <button type="button" class="mini" id="cbmClose">닫기</button>
     </div>
+  </div>
+  <div class="cbm-dirs hidden" id="cbmDirs" role="group" aria-label="대로변 방향 필터">
+    <button type="button" class="dir-chip on" data-dir="ALL">전체</button>
+    <button type="button" class="dir-chip" data-dir="N">⬆️ 위<span class="dc-n" data-dcn="N"></span></button>
+    <button type="button" class="dir-chip" data-dir="S">⬇️ 아래<span class="dc-n" data-dcn="S"></span></button>
+    <button type="button" class="dir-chip" data-dir="W">⬅️ 왼쪽<span class="dc-n" data-dcn="W"></span></button>
+    <button type="button" class="dir-chip" data-dir="E">➡️ 오른쪽<span class="dc-n" data-dcn="E"></span></button>
   </div>
   <div class="cbm-list" id="cbmList"></div>
 </div>
@@ -658,7 +698,7 @@ const PW_LEN = 0;                    // 0 = 자동 제출 끔 (열기 버튼 또
 const LS_KEY = 'onerealty.pw.v1';
 const COLOR = { '임대인':'#3182f6', '관리인':'#12b76a', 'both':'#7c3aed' };
 const CALL_BLOCK_PREFIX = 'onerealty_callsec_dates_';
-const CALL_BLOCKS = [{"id":"sinsa_apgujeong","code":"r1c1","name":"신사~압구정","poly":[[37.52183,127.01786],[37.52198,127.01832],[37.5222,127.01841],[37.52327,127.02084],[37.52718,127.02838],[37.52594,127.0286],[37.52553,127.02834],[37.52215,127.02832],[37.51963,127.02801],[37.51874,127.02562],[37.51845,127.02535],[37.51857,127.02521],[37.51771,127.02346],[37.51618,127.01956],[37.51645,127.01943],[37.51697,127.01946],[37.51766,127.0191],[37.51787,127.01912],[37.51835,127.01869],[37.51936,127.01838],[37.52051,127.01813],[37.52075,127.01824],[37.52149,127.01782],[37.52163,127.01793]]},{"id":"apgujeong_rodeo","code":"r1c2","name":"압구정~압구정로데오","poly":[[37.52718,127.02838],[37.52756,127.0293],[37.52799,127.03984],[37.52783,127.04071],[37.52329,127.03917],[37.52312,127.03898],[37.51975,127.02827],[37.51986,127.02811],[37.52023,127.02811],[37.52215,127.02832],[37.52553,127.02834],[37.52594,127.0286]]},{"id":"rodeo_cheongdam","code":"r1c3","name":"압구정로데오~청담","poly":[[37.52783,127.04071],[37.52735,127.04231],[37.52448,127.04717],[37.52421,127.04737],[37.5241,127.047],[37.52415,127.0464],[37.52401,127.04632],[37.52392,127.04561],[37.524,127.04523],[37.52379,127.04352],[37.5233,127.04056],[37.52329,127.03917]]},{"id":"sinsa_hakdong_nohyeon","code":"r2c1","name":"신사~학동~논현","poly":[[37.516,127.0194],[37.51659,127.02046],[37.51771,127.02346],[37.51857,127.02521],[37.51845,127.02535],[37.51874,127.02562],[37.51969,127.02816],[37.51408,127.03076],[37.51392,127.03065],[37.51364,127.02996],[37.51365,127.02936],[37.51274,127.02695],[37.5128,127.02678],[37.51257,127.0264],[37.51256,127.02595],[37.51232,127.02559],[37.51168,127.02349],[37.51176,127.02329],[37.51131,127.022],[37.51121,127.02129],[37.512,127.0211],[37.51266,127.02043],[37.51287,127.0207],[37.51308,127.02039],[37.5138,127.02041],[37.51386,127.02003],[37.51422,127.02027],[37.51462,127.02017],[37.51475,127.01978],[37.51588,127.01976]]},{"id":"hakdong_gangnamgucheong","code":"r2c2","name":"학동~강남구청","poly":[[37.51969,127.02816],[37.52319,127.03917],[37.51729,127.04125],[37.51716,127.04121],[37.51703,127.04042],[37.51668,127.03983],[37.51652,127.03902],[37.51601,127.03766],[37.51586,127.03657],[37.51557,127.03623],[37.51497,127.03368],[37.5147,127.03312],[37.51405,127.03091],[37.51408,127.03076],[37.51591,127.02986]]},{"id":"gangnamgucheong_cheongdam","code":"r2c3","name":"강남구청~청담","poly":[[37.52319,127.03917],[37.5242,127.04739],[37.51897,127.0502],[37.51881,127.05006],[37.51869,127.04894],[37.51791,127.04512],[37.51789,127.04445],[37.51743,127.04288],[37.5172,127.04138],[37.51729,127.04125]]},{"id":"cheongdam_yeongdong","code":"r2c4","name":"청담~영동대로","poly":[[37.5242,127.04739],[37.52431,127.04766],[37.52448,127.04978],[37.52462,127.05001],[37.52446,127.05043],[37.52501,127.05352],[37.52505,127.05435],[37.52481,127.05458],[37.52407,127.05469],[37.52392,127.05516],[37.52372,127.05484],[37.52327,127.0551],[37.52309,127.05563],[37.52255,127.05549],[37.52227,127.05593],[37.52085,127.05645],[37.52065,127.05696],[37.52023,127.05673],[37.52014,127.05709],[37.52,127.05689],[37.51983,127.05544],[37.51966,127.05525],[37.51903,127.05118],[37.51881,127.05056],[37.51888,127.05039],[37.51897,127.0502],[37.52095,127.04918],[37.52114,127.04897],[37.52195,127.04864],[37.52301,127.04794],[37.52325,127.04796],[37.52345,127.0477]]},{"id":"nohyeon_hakdong_eonju_sinnonhyeon","code":"r3c1","name":"논현~학동~언주~신논현","poly":[[37.51115,127.0214],[37.51176,127.02329],[37.51168,127.02349],[37.51232,127.02559],[37.51256,127.02595],[37.51257,127.0264],[37.5128,127.02678],[37.51274,127.02695],[37.51365,127.02936],[37.51364,127.02996],[37.51399,127.03079],[37.51208,127.03158],[37.50739,127.0339],[37.50631,127.03044],[37.50622,127.03045],[37.50611,127.02974],[37.50453,127.02445],[37.50561,127.02412],[37.50567,127.02376],[37.50592,127.02398],[37.5062,127.02385],[37.50644,127.0235],[37.50747,127.02323],[37.50762,127.02282],[37.50829,127.02253],[37.50893,127.02254],[37.50895,127.02222],[37.50961,127.02206],[37.51101,127.02135]]},{"id":"hakdong_gangnamgucheong_seonjeongneung_eonju","code":"r3c2","name":"학동~강남구청~선정릉~언주","poly":[[37.51399,127.03079],[37.51497,127.03368],[37.51557,127.03623],[37.51586,127.03657],[37.51601,127.03766],[37.51652,127.03902],[37.51668,127.03983],[37.51703,127.04042],[37.51717,127.04131],[37.51028,127.04387],[37.50739,127.0339],[37.51208,127.03158]]},{"id":"gangnamgucheong_cheongdam_samseongjungang_seonjeongneung","code":"r3c3","name":"강남구청~청담~삼성중앙~선정릉","poly":[[37.51717,127.04131],[37.51743,127.04288],[37.51789,127.04445],[37.51791,127.04512],[37.51869,127.04894],[37.51884,127.05025],[37.51405,127.05286],[37.51392,127.0528],[37.51375,127.05301],[37.51303,127.05326],[37.51028,127.04387]]},{"id":"cheongdam_bongeunsa_samseongjungang","code":"r3c4","name":"청담~봉은사~삼성중앙","poly":[[37.51884,127.05025],[37.51881,127.05056],[37.51903,127.05118],[37.51966,127.05525],[37.51983,127.05544],[37.52007,127.05708],[37.51969,127.05726],[37.51948,127.05714],[37.5191,127.05734],[37.51901,127.05785],[37.51856,127.05812],[37.51822,127.05781],[37.51702,127.05863],[37.51689,127.05904],[37.51653,127.05924],[37.5161,127.05923],[37.51558,127.05959],[37.51493,127.05962],[37.51493,127.06012],[37.51433,127.06008],[37.51416,127.05982],[37.51303,127.05326],[37.51375,127.05301],[37.51392,127.0528],[37.51405,127.05286]]},{"id":"sinnonhyeon_eonju_yeoksam_gangnam","code":"r4c1","name":"신논현~언주~역삼~강남","poly":[[37.5044,127.02452],[37.50734,127.03392],[37.50092,127.0369],[37.50077,127.03684],[37.5004,127.03594],[37.50021,127.03465],[37.49921,127.032],[37.49908,127.03126],[37.49869,127.03025],[37.49872,127.02984],[37.49844,127.02942],[37.49814,127.02833],[37.49805,127.02756],[37.49845,127.02744],[37.49859,127.02718],[37.49923,127.02715],[37.49949,127.02687],[37.50041,127.02658],[37.5004,127.02631],[37.50071,127.02616],[37.50106,127.02615],[37.50197,127.02571],[37.50229,127.0257],[37.50254,127.02532],[37.50265,127.02554],[37.50287,127.02518],[37.50395,127.02489]]},{"id":"eonju_seonjeongneung_seolleung_yeoksam","code":"r4c2","name":"언주~선정릉~선릉~역삼","poly":[[37.50734,127.03392],[37.51028,127.04387],[37.5092,127.04431],[37.50817,127.04522],[37.50673,127.04756],[37.50565,127.04847],[37.50468,127.04894],[37.50451,127.04891],[37.50424,127.04771],[37.50397,127.04724],[37.50309,127.04437],[37.50298,127.04361],[37.50269,127.04315],[37.50213,127.0412],[37.5018,127.04054],[37.50175,127.03998],[37.50125,127.0383],[37.50092,127.03768],[37.50085,127.03706],[37.50092,127.0369],[37.50141,127.03666]]},{"id":"seonjeongneung_samseongjungang_seolleung","code":"r4c3","name":"선정릉~삼성중앙~선릉","poly":[[37.51028,127.04387],[37.51306,127.0534],[37.50683,127.0566],[37.50626,127.05514],[37.50646,127.05498],[37.5053,127.05198],[37.50506,127.05081],[37.50451,127.04939],[37.50455,127.04904],[37.50565,127.04847],[37.50673,127.04756],[37.50817,127.04522],[37.5092,127.04431]]},{"id":"samseongjungang_bongeunsa_samseong","code":"r4c4","name":"삼성중앙~봉은사~삼성","poly":[[37.51306,127.0534],[37.51425,127.06026],[37.51419,127.06044],[37.51356,127.06028],[37.51315,127.06114],[37.51269,127.06074],[37.51186,127.06118],[37.51153,127.06206],[37.51099,127.06166],[37.51097,127.06236],[37.5106,127.06255],[37.51002,127.06253],[37.50883,127.06317],[37.50861,127.06297],[37.50814,127.06084],[37.50817,127.06049],[37.50769,127.05972],[37.5078,127.05945],[37.50765,127.05921],[37.5077,127.05895],[37.50741,127.05886],[37.50712,127.05753],[37.50692,127.05733],[37.5069,127.05674],[37.507,127.05658],[37.51006,127.05486]]},{"id":"gangnam_yeoksam","code":"r5c1","name":"강남~역삼","poly":[[37.498,127.02764],[37.49844,127.02942],[37.49872,127.02984],[37.49869,127.03025],[37.49908,127.03126],[37.49921,127.032],[37.50021,127.03465],[37.5004,127.03594],[37.50081,127.03695],[37.4924,127.04091],[37.48964,127.03183],[37.48971,127.03159],[37.49069,127.0312],[37.491,127.03084],[37.49192,127.03063],[37.49323,127.02988],[37.49393,127.02967],[37.49706,127.02791]]},{"id":"yeoksam_seolleung_hanti","code":"r5c2","name":"역삼~선릉~한티","poly":[[37.50081,127.03695],[37.50092,127.03768],[37.50125,127.0383],[37.50175,127.03998],[37.5018,127.04054],[37.50213,127.0412],[37.50269,127.04315],[37.50298,127.04361],[37.50309,127.04437],[37.50397,127.04724],[37.50424,127.04771],[37.50452,127.04901],[37.49632,127.05289],[37.49419,127.04671],[37.4924,127.04091]]},{"id":"seolleung_hanti","code":"r5c3","name":"선릉~한티","poly":[[37.50452,127.04901],[37.50451,127.04939],[37.50506,127.05081],[37.5053,127.05198],[37.50646,127.05498],[37.50626,127.05514],[37.50685,127.05667],[37.50559,127.05724],[37.50512,127.05765],[37.50326,127.0585],[37.49893,127.06089],[37.49632,127.05289]]},{"id":"samseong_daechi","code":"r5c4","name":"삼성~대치","poly":[[37.50685,127.05667],[37.50699,127.05712],[37.50692,127.05733],[37.50712,127.05753],[37.50741,127.05886],[37.5077,127.05895],[37.50765,127.05921],[37.5078,127.05945],[37.50769,127.05972],[37.50817,127.06049],[37.50814,127.06084],[37.50875,127.06321],[37.5078,127.06343],[37.50757,127.06388],[37.50692,127.06425],[37.50669,127.06468],[37.50622,127.06434],[37.5059,127.0648],[37.50532,127.06511],[37.50507,127.06555],[37.50476,127.06511],[37.50454,127.06554],[37.50384,127.06561],[37.50397,127.06617],[37.5036,127.06638],[37.5031,127.06601],[37.50223,127.06648],[37.50223,127.06713],[37.50168,127.06678],[37.50126,127.06701],[37.50113,127.0674],[37.50073,127.06659],[37.49893,127.06089],[37.50326,127.0585],[37.50512,127.05765],[37.50559,127.05724]]}];
+const CALL_BLOCKS = [{"id":"sinsa_apgujeong","code":"r1c1","name":"신사~압구정","north":"압구정로","south":"도산대로","west":"강남대로","east":"논현로","poly":[[37.52183,127.01786],[37.52198,127.01832],[37.5222,127.01841],[37.52327,127.02084],[37.52718,127.02838],[37.52594,127.0286],[37.52553,127.02834],[37.52215,127.02832],[37.51963,127.02801],[37.51874,127.02562],[37.51845,127.02535],[37.51857,127.02521],[37.51771,127.02346],[37.51618,127.01956],[37.51645,127.01943],[37.51697,127.01946],[37.51766,127.0191],[37.51787,127.01912],[37.51835,127.01869],[37.51936,127.01838],[37.52051,127.01813],[37.52075,127.01824],[37.52149,127.01782],[37.52163,127.01793]]},{"id":"apgujeong_rodeo","code":"r1c2","name":"압구정~압구정로데오","north":"압구정로","south":"도산대로","west":"논현로","east":"선릉로","poly":[[37.52718,127.02838],[37.52756,127.0293],[37.52799,127.03984],[37.52783,127.04071],[37.52329,127.03917],[37.52312,127.03898],[37.51975,127.02827],[37.51986,127.02811],[37.52023,127.02811],[37.52215,127.02832],[37.52553,127.02834],[37.52594,127.0286]]},{"id":"rodeo_cheongdam","code":"r1c3","name":"압구정로데오~청담","north":"압구정로","south":"도산대로","west":"선릉로","east":"삼성로","poly":[[37.52783,127.04071],[37.52735,127.04231],[37.52448,127.04717],[37.52421,127.04737],[37.5241,127.047],[37.52415,127.0464],[37.52401,127.04632],[37.52392,127.04561],[37.524,127.04523],[37.52379,127.04352],[37.5233,127.04056],[37.52329,127.03917]]},{"id":"sinsa_hakdong_nohyeon","code":"r2c1","name":"신사~학동~논현","north":"도산대로","south":"학동로","west":"강남대로","east":"논현로","poly":[[37.516,127.0194],[37.51659,127.02046],[37.51771,127.02346],[37.51857,127.02521],[37.51845,127.02535],[37.51874,127.02562],[37.51969,127.02816],[37.51408,127.03076],[37.51392,127.03065],[37.51364,127.02996],[37.51365,127.02936],[37.51274,127.02695],[37.5128,127.02678],[37.51257,127.0264],[37.51256,127.02595],[37.51232,127.02559],[37.51168,127.02349],[37.51176,127.02329],[37.51131,127.022],[37.51121,127.02129],[37.512,127.0211],[37.51266,127.02043],[37.51287,127.0207],[37.51308,127.02039],[37.5138,127.02041],[37.51386,127.02003],[37.51422,127.02027],[37.51462,127.02017],[37.51475,127.01978],[37.51588,127.01976]]},{"id":"hakdong_gangnamgucheong","code":"r2c2","name":"학동~강남구청","north":"도산대로","south":"학동로","west":"논현로","east":"선릉로","poly":[[37.51969,127.02816],[37.52319,127.03917],[37.51729,127.04125],[37.51716,127.04121],[37.51703,127.04042],[37.51668,127.03983],[37.51652,127.03902],[37.51601,127.03766],[37.51586,127.03657],[37.51557,127.03623],[37.51497,127.03368],[37.5147,127.03312],[37.51405,127.03091],[37.51408,127.03076],[37.51591,127.02986]]},{"id":"gangnamgucheong_cheongdam","code":"r2c3","name":"강남구청~청담","north":"도산대로","south":"학동로","west":"선릉로","east":"삼성로","poly":[[37.52319,127.03917],[37.5242,127.04739],[37.51897,127.0502],[37.51881,127.05006],[37.51869,127.04894],[37.51791,127.04512],[37.51789,127.04445],[37.51743,127.04288],[37.5172,127.04138],[37.51729,127.04125]]},{"id":"cheongdam_yeongdong","code":"r2c4","name":"청담~영동대로","north":"도산대로","south":"학동로","west":"삼성로","east":"영동대로","poly":[[37.5242,127.04739],[37.52431,127.04766],[37.52448,127.04978],[37.52462,127.05001],[37.52446,127.05043],[37.52501,127.05352],[37.52505,127.05435],[37.52481,127.05458],[37.52407,127.05469],[37.52392,127.05516],[37.52372,127.05484],[37.52327,127.0551],[37.52309,127.05563],[37.52255,127.05549],[37.52227,127.05593],[37.52085,127.05645],[37.52065,127.05696],[37.52023,127.05673],[37.52014,127.05709],[37.52,127.05689],[37.51983,127.05544],[37.51966,127.05525],[37.51903,127.05118],[37.51881,127.05056],[37.51888,127.05039],[37.51897,127.0502],[37.52095,127.04918],[37.52114,127.04897],[37.52195,127.04864],[37.52301,127.04794],[37.52325,127.04796],[37.52345,127.0477]]},{"id":"nohyeon_hakdong_eonju_sinnonhyeon","code":"r3c1","name":"논현~학동~언주~신논현","north":"학동로","south":"봉은사로","west":"강남대로","east":"논현로","poly":[[37.51115,127.0214],[37.51176,127.02329],[37.51168,127.02349],[37.51232,127.02559],[37.51256,127.02595],[37.51257,127.0264],[37.5128,127.02678],[37.51274,127.02695],[37.51365,127.02936],[37.51364,127.02996],[37.51399,127.03079],[37.51208,127.03158],[37.50739,127.0339],[37.50631,127.03044],[37.50622,127.03045],[37.50611,127.02974],[37.50453,127.02445],[37.50561,127.02412],[37.50567,127.02376],[37.50592,127.02398],[37.5062,127.02385],[37.50644,127.0235],[37.50747,127.02323],[37.50762,127.02282],[37.50829,127.02253],[37.50893,127.02254],[37.50895,127.02222],[37.50961,127.02206],[37.51101,127.02135]]},{"id":"hakdong_gangnamgucheong_seonjeongneung_eonju","code":"r3c2","name":"학동~강남구청~선정릉~언주","north":"학동로","south":"봉은사로","west":"논현로","east":"선릉로","poly":[[37.51399,127.03079],[37.51497,127.03368],[37.51557,127.03623],[37.51586,127.03657],[37.51601,127.03766],[37.51652,127.03902],[37.51668,127.03983],[37.51703,127.04042],[37.51717,127.04131],[37.51028,127.04387],[37.50739,127.0339],[37.51208,127.03158]]},{"id":"gangnamgucheong_cheongdam_samseongjungang_seonjeongneung","code":"r3c3","name":"강남구청~청담~삼성중앙~선정릉","north":"학동로","south":"봉은사로","west":"선릉로","east":"삼성로","poly":[[37.51717,127.04131],[37.51743,127.04288],[37.51789,127.04445],[37.51791,127.04512],[37.51869,127.04894],[37.51884,127.05025],[37.51405,127.05286],[37.51392,127.0528],[37.51375,127.05301],[37.51303,127.05326],[37.51028,127.04387]]},{"id":"cheongdam_bongeunsa_samseongjungang","code":"r3c4","name":"청담~봉은사~삼성중앙","north":"학동로","south":"봉은사로","west":"삼성로","east":"영동대로","poly":[[37.51884,127.05025],[37.51881,127.05056],[37.51903,127.05118],[37.51966,127.05525],[37.51983,127.05544],[37.52007,127.05708],[37.51969,127.05726],[37.51948,127.05714],[37.5191,127.05734],[37.51901,127.05785],[37.51856,127.05812],[37.51822,127.05781],[37.51702,127.05863],[37.51689,127.05904],[37.51653,127.05924],[37.5161,127.05923],[37.51558,127.05959],[37.51493,127.05962],[37.51493,127.06012],[37.51433,127.06008],[37.51416,127.05982],[37.51303,127.05326],[37.51375,127.05301],[37.51392,127.0528],[37.51405,127.05286]]},{"id":"sinnonhyeon_eonju_yeoksam_gangnam","code":"r4c1","name":"신논현~언주~역삼~강남","north":"봉은사로","south":"테헤란로","west":"강남대로","east":"논현로","poly":[[37.5044,127.02452],[37.50734,127.03392],[37.50092,127.0369],[37.50077,127.03684],[37.5004,127.03594],[37.50021,127.03465],[37.49921,127.032],[37.49908,127.03126],[37.49869,127.03025],[37.49872,127.02984],[37.49844,127.02942],[37.49814,127.02833],[37.49805,127.02756],[37.49845,127.02744],[37.49859,127.02718],[37.49923,127.02715],[37.49949,127.02687],[37.50041,127.02658],[37.5004,127.02631],[37.50071,127.02616],[37.50106,127.02615],[37.50197,127.02571],[37.50229,127.0257],[37.50254,127.02532],[37.50265,127.02554],[37.50287,127.02518],[37.50395,127.02489]]},{"id":"eonju_seonjeongneung_seolleung_yeoksam","code":"r4c2","name":"언주~선정릉~선릉~역삼","north":"봉은사로","south":"테헤란로","west":"논현로","east":"선릉로","poly":[[37.50734,127.03392],[37.51028,127.04387],[37.5092,127.04431],[37.50817,127.04522],[37.50673,127.04756],[37.50565,127.04847],[37.50468,127.04894],[37.50451,127.04891],[37.50424,127.04771],[37.50397,127.04724],[37.50309,127.04437],[37.50298,127.04361],[37.50269,127.04315],[37.50213,127.0412],[37.5018,127.04054],[37.50175,127.03998],[37.50125,127.0383],[37.50092,127.03768],[37.50085,127.03706],[37.50092,127.0369],[37.50141,127.03666]]},{"id":"seonjeongneung_samseongjungang_seolleung","code":"r4c3","name":"선정릉~삼성중앙~선릉","north":"봉은사로","south":"테헤란로","west":"선릉로","east":"삼성로","poly":[[37.51028,127.04387],[37.51306,127.0534],[37.50683,127.0566],[37.50626,127.05514],[37.50646,127.05498],[37.5053,127.05198],[37.50506,127.05081],[37.50451,127.04939],[37.50455,127.04904],[37.50565,127.04847],[37.50673,127.04756],[37.50817,127.04522],[37.5092,127.04431]]},{"id":"samseongjungang_bongeunsa_samseong","code":"r4c4","name":"삼성중앙~봉은사~삼성","north":"봉은사로","south":"테헤란로","west":"삼성로","east":"영동대로","poly":[[37.51306,127.0534],[37.51425,127.06026],[37.51419,127.06044],[37.51356,127.06028],[37.51315,127.06114],[37.51269,127.06074],[37.51186,127.06118],[37.51153,127.06206],[37.51099,127.06166],[37.51097,127.06236],[37.5106,127.06255],[37.51002,127.06253],[37.50883,127.06317],[37.50861,127.06297],[37.50814,127.06084],[37.50817,127.06049],[37.50769,127.05972],[37.5078,127.05945],[37.50765,127.05921],[37.5077,127.05895],[37.50741,127.05886],[37.50712,127.05753],[37.50692,127.05733],[37.5069,127.05674],[37.507,127.05658],[37.51006,127.05486]]},{"id":"gangnam_yeoksam","code":"r5c1","name":"강남~역삼","north":"테헤란로","south":"도곡로","west":"강남대로","east":"논현로","poly":[[37.498,127.02764],[37.49844,127.02942],[37.49872,127.02984],[37.49869,127.03025],[37.49908,127.03126],[37.49921,127.032],[37.50021,127.03465],[37.5004,127.03594],[37.50081,127.03695],[37.4924,127.04091],[37.48964,127.03183],[37.48971,127.03159],[37.49069,127.0312],[37.491,127.03084],[37.49192,127.03063],[37.49323,127.02988],[37.49393,127.02967],[37.49706,127.02791]]},{"id":"yeoksam_seolleung_hanti","code":"r5c2","name":"역삼~선릉~한티","north":"테헤란로","south":"도곡로","west":"논현로","east":"선릉로","poly":[[37.50081,127.03695],[37.50092,127.03768],[37.50125,127.0383],[37.50175,127.03998],[37.5018,127.04054],[37.50213,127.0412],[37.50269,127.04315],[37.50298,127.04361],[37.50309,127.04437],[37.50397,127.04724],[37.50424,127.04771],[37.50452,127.04901],[37.49632,127.05289],[37.49419,127.04671],[37.4924,127.04091]]},{"id":"seolleung_hanti","code":"r5c3","name":"선릉~한티","north":"테헤란로","south":"도곡로","west":"선릉로","east":"삼성로","poly":[[37.50452,127.04901],[37.50451,127.04939],[37.50506,127.05081],[37.5053,127.05198],[37.50646,127.05498],[37.50626,127.05514],[37.50685,127.05667],[37.50559,127.05724],[37.50512,127.05765],[37.50326,127.0585],[37.49893,127.06089],[37.49632,127.05289]]},{"id":"samseong_daechi","code":"r5c4","name":"삼성~대치","north":"테헤란로","south":"도곡로","west":"삼성로","east":"영동대로","poly":[[37.50685,127.05667],[37.50699,127.05712],[37.50692,127.05733],[37.50712,127.05753],[37.50741,127.05886],[37.5077,127.05895],[37.50765,127.05921],[37.5078,127.05945],[37.50769,127.05972],[37.50817,127.06049],[37.50814,127.06084],[37.50875,127.06321],[37.5078,127.06343],[37.50757,127.06388],[37.50692,127.06425],[37.50669,127.06468],[37.50622,127.06434],[37.5059,127.0648],[37.50532,127.06511],[37.50507,127.06555],[37.50476,127.06511],[37.50454,127.06554],[37.50384,127.06561],[37.50397,127.06617],[37.5036,127.06638],[37.5031,127.06601],[37.50223,127.06648],[37.50223,127.06713],[37.50168,127.06678],[37.50126,127.06701],[37.50113,127.0674],[37.50073,127.06659],[37.49893,127.06089],[37.50326,127.0585],[37.50512,127.05765],[37.50559,127.05724]]}];
 
 let ALL = null;            // {buildings:[], built, contacts_total}
 let map = null, clusterer = null;
@@ -669,10 +709,17 @@ let districtOn = false;
 
 /* ---------- 핀 숨김 / 콜 체크 블록 상태 ---------- */
 let pinsHidden = false, blocksOn = false, blockLabelsOn = true;
+let menuCollapsed = false;       // 상단 메뉴 접기 상태
 const blockSel = new Set();      // 선택된 블록 id (중복 선택)
 const blockObjs = new Map();     // id → {poly, ov, el}
-const blockStats = new Map();    // id → {all:[id], main:[id]}
+const blockStats = new Map();    // id → {all:[id], main:[id], mainDir:Map(buildingId→방향)}
+const CB_DIR_LABEL = {N:'위', S:'아래', W:'왼쪽', E:'오른쪽'};
+const CB_DIR_ARROW = {N:'⬆️', S:'⬇️', W:'⬅️', E:'➡️'};
+const CB_DIR_ORDER = ['N','S','W','E'];
 let cbModalList = [], cbModalMain = false;
+const cbDirSel = new Set();      // 대로변 모달 방향 필터 (중복 선택, 비면 전체)
+let cbModalDir = new Map();      // building id → 'N'|'S'|'W'|'E'
+let cbModalVisible = [];         // 현재 필터로 보이는 건물 목록
 
 /* ---------- 건축물대장 조건 필터 / 구역 선택 상태 ---------- */
 const PY = 3.305785;   // 1평 = 3.305785㎡
@@ -1097,7 +1144,9 @@ function buildDongChips(){
 function positionResultsPanel(){
   const tb = document.querySelector('.topbar');
   if (!tb) return;
-  const r = tb.getBoundingClientRect();
+  const pill = $('#menuPill');
+  const anchor = (menuCollapsed && pill && !pill.classList.contains('hidden')) ? pill : tb;
+  const r = anchor.getBoundingClientRect();
   const top = Math.round(r.bottom + 8) + 'px';
   $('#results').style.top = top;
   const zb = $('#zoneBar');
@@ -1664,9 +1713,59 @@ function cbInteriorPoint(pts){
   }
   return pts[0];
 }
+function cbBuildBlockEdges(bl){
+  // 블록 폴리곤을 미터 평면으로 옮기고 각 변의 바깥쪽 법선을 북/남/서/동으로 분류
+  let cLat = 0, cLng = 0;
+  bl.pts.forEach(p => { cLat += p.lat; cLng += p.lng; });
+  cLat /= bl.pts.length; cLng /= bl.pts.length;
+  const kx = 111320 * Math.cos(cLat * Math.PI / 180), ky = 110540;
+  const xy = bl.pts.map(p => ({x:(p.lng - cLng) * kx, y:(p.lat - cLat) * ky}));
+  let a = 0;
+  for (let i = 0; i < xy.length; i++){ const p = xy[i], q = xy[(i+1) % xy.length]; a += p.x * q.y - q.x * p.y; }
+  const ccw = a > 0;
+  const edges = [];
+  for (let i = 0; i < xy.length; i++){
+    const p = xy[i], q = xy[(i+1) % xy.length];
+    const dx = q.x - p.x, dy = q.y - p.y;
+    if (!dx && !dy) continue;
+    const nx = ccw ? dy : -dy, ny = ccw ? -dx : dx;   // 바깥쪽 법선 (0°=동, 90°=북)
+    const ang = Math.atan2(ny, nx) * 180 / Math.PI;
+    let dir;
+    if (ang >= 45 && ang < 135) dir = 'N';
+    else if (ang >= -135 && ang < -45) dir = 'S';
+    else if (ang >= -45 && ang < 45) dir = 'E';
+    else dir = 'W';
+    edges.push({x1:p.x, y1:p.y, x2:q.x, y2:q.y, dir});
+  }
+  bl._e = {edges, kx, ky, cLat, cLng};
+}
+function cbDirOfBuilding(b, bl){
+  const road = (b.mr && b.mr[1]) || '';
+  // 1) 블록의 4변 도로명과 건물의 대로변 도로명이 같으면 그 변으로 고정 (경사진 변도 안정적으로 분류)
+  if (road){
+    if (road === bl.north) return 'N';
+    if (road === bl.south) return 'S';
+    if (road === bl.west) return 'W';
+    if (road === bl.east) return 'E';
+  }
+  // 2) 그 외(언주로·역삼로 같은 블록 내부 대로변 등)는 가장 가까운 변의 방향
+  const e = bl._e; if (!e) return 'N';
+  const px = (b.lng - e.cLng) * e.kx, py = (b.lat - e.cLat) * e.ky;
+  let best = Infinity, dir = 'N';
+  e.edges.forEach(s => {
+    const vx = s.x2 - s.x1, vy = s.y2 - s.y1;
+    const L2 = vx*vx + vy*vy;
+    let t = L2 ? ((px - s.x1) * vx + (py - s.y1) * vy) / L2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    const d = Math.hypot(px - (s.x1 + t*vx), py - (s.y1 + t*vy));
+    if (d < best){ best = d; dir = s.dir; }
+  });
+  return dir;
+}
 function buildBlocks(){
   CALL_BLOCKS.forEach(bl => {
     bl.pts = bl.poly.map(([lat, lng]) => ({lat, lng}));
+    cbBuildBlockEdges(bl);
     const poly = new kakao.maps.Polygon({
       map: null, path: bl.pts.map(p => new kakao.maps.LatLng(p.lat, p.lng)),
       strokeWeight: 1.5, strokeColor: '#9aa4b2', strokeOpacity: 0.8, strokeStyle: 'dashed',
@@ -1688,7 +1787,7 @@ function buildBlocks(){
 }
 function buildBlockStats(){
   blockStats.clear();
-  CALL_BLOCKS.forEach(bl => blockStats.set(bl.id, {all:[], main:[]}));
+  CALL_BLOCKS.forEach(bl => blockStats.set(bl.id, {all:[], main:[], mainDir:new Map()}));
   const boxes = CALL_BLOCKS.map(bl => {
     let mnLa = 90, mxLa = -90, mnLn = 180, mxLn = -180;
     bl.pts.forEach(p => { if (p.lat < mnLa) mnLa = p.lat; if (p.lat > mxLa) mxLa = p.lat; if (p.lng < mnLn) mnLn = p.lng; if (p.lng > mxLn) mxLn = p.lng; });
@@ -1702,7 +1801,10 @@ function buildBlockStats(){
       if (!pointInPoly(b.lat, b.lng, bl.pts)) continue;
       const s = blockStats.get(bl.id);
       s.all.push(b.id);
-      if (b.mr && b.mr[0]) s.main.push(b.id);
+      if (b.mr && b.mr[0]){
+        s.main.push(b.id);
+        s.mainDir.set(b.id, cbDirOfBuilding(b, bl));
+      }
     }
   });
 }
@@ -1740,6 +1842,7 @@ function toggleBlocks(){
     const ids = [...blockSel]; blockSel.clear(); ids.forEach(refreshBlock); renderCallBar();
   }
   refreshBlockVisibility();
+  updateMenuDot();
   toast(blocksOn ? '콜 체크 블록 표시 · 블록을 눌러 선택' : '콜 체크 블록을 숨겼습니다');
 }
 function toggleBlockSel(id){
@@ -1775,7 +1878,22 @@ function renderCallBar(){
     $('#cbSub').textContent = `건물 ${won(ls.all.length)}곳 · 대로변 ${won(ls.main.length)}곳`;
     $('#cbNames').textContent = CALL_BLOCKS.filter(b => blockSel.has(b.id)).map(b => b.name).join(' · ');
   }
+  updateMenuDot();
   measureCallBar();
+}
+/* ---------- 상단 메뉴 접기 / 펼치기 ---------- */
+function updateMenuDot(){
+  const dot = $('#menuDot'); if (!dot) return;
+  dot.classList.toggle('on', pinsHidden || blocksOn || blockSel.size > 0);
+}
+function setMenuCollapsed(on){
+  menuCollapsed = !!on;
+  document.body.classList.toggle('menu-collapsed', menuCollapsed);
+  const pill = $('#menuPill');
+  if (pill) pill.classList.toggle('hidden', !menuCollapsed);
+  if (menuCollapsed) hideResults();
+  updateMenuDot();
+  positionResultsPanel();
 }
 function openCbModal(mainOnly){
   if (!blockSel.size) return;
@@ -1783,10 +1901,16 @@ function openCbModal(mainOnly){
   const ls = cbSelectedLists();
   const ids = mainOnly ? ls.main : ls.all;
   cbModalMain = mainOnly;
+  cbDirSel.clear();
   cbModalList = ids.map(id => markers.get(id)).filter(Boolean).map(m => m.b);
-  $('#cbmCount').textContent = won(cbModalList.length);
-  $('#cbmCond').textContent = `선택 블록 ${blockSel.size}개 · ${mainOnly ? '대로변만' : '전체'}`;
-  $('#cbmNames').textContent = CALL_BLOCKS.filter(b => blockSel.has(b.id)).map(b => b.name).join(' · ');
+  cbModalDir = new Map();
+  if (mainOnly){
+    blockSel.forEach(blId => {
+      const s = blockStats.get(blId); if (!s || !s.mainDir) return;
+      s.main.forEach(id => { if (!cbModalDir.has(id)) cbModalDir.set(id, s.mainDir.get(id)); });
+    });
+  }
+  renderCbDirs();
   renderCbModal();
   const m = $('#cbModal'); m.classList.add('show'); m.setAttribute('aria-hidden', 'false');
 }
@@ -1800,29 +1924,77 @@ function cbRowSub(b){
   if (b.district) bits.push(b.district);
   return bits.join(' · ');
 }
+function cbVisibleList(){
+  if (!cbModalMain || !cbDirSel.size) return cbModalList;
+  return cbModalList.filter(b => cbDirSel.has(cbModalDir.get(b.id)));
+}
+function renderCbDirs(){
+  const box = $('#cbmDirs'); if (!box) return;
+  box.classList.toggle('hidden', !cbModalMain);
+  if (!cbModalMain) return;
+  const cnt = {N:0, S:0, W:0, E:0};
+  cbModalList.forEach(b => { const d = cbModalDir.get(b.id); if (d) cnt[d]++; });
+  CB_DIR_ORDER.forEach(d => {
+    const el = box.querySelector(`[data-dcn="${d}"]`);
+    if (el) el.textContent = won(cnt[d]);
+  });
+  [...box.querySelectorAll('.dir-chip')].forEach(c => {
+    const d = c.dataset.dir;
+    c.classList.toggle('on', d === 'ALL' ? cbDirSel.size === 0 : cbDirSel.has(d));
+  });
+}
 function renderCbModal(){
   const el = $('#cbmList');
-  if (!cbModalList.length){
-    el.innerHTML = `<div class="res-empty">선택한 블록 범위 안에 ${cbModalMain ? '대로변 ' : ''}건물이 없습니다.</div>`;
+  const vis = cbVisibleList();
+  cbModalVisible = vis;
+  $('#cbmTitle').textContent = cbModalMain ? '대로변 연락처' : '전체 연락처';
+  $('#cbmCount').textContent = won(vis.length);
+  const selDirs = CB_DIR_ORDER.filter(d => cbDirSel.has(d));
+  if (cbModalMain){
+    const dirTxt = selDirs.length ? selDirs.map(d => CB_DIR_LABEL[d]).join(' · ') : '전체';
+    $('#cbmCond').textContent = `선택 방향: ${dirTxt}` + (selDirs.length ? ` / 대로변 전체 ${won(cbModalList.length)}곳` : '');
+  } else {
+    $('#cbmCond').textContent = `선택 블록 ${blockSel.size}개 · 전체`;
+  }
+  $('#cbmNames').textContent = CALL_BLOCKS.filter(b => blockSel.has(b.id)).map(b => b.name).join(' · ');
+  if (!vis.length){
+    const msg = (cbModalMain && cbDirSel.size)
+      ? `선택한 방향(${esc(selDirs.map(d => CB_DIR_LABEL[d]).join(' · '))})에 해당하는 대로변 건물이 없습니다.`
+      : `선택한 블록 범위 안에 ${cbModalMain ? '대로변 ' : ''}건물이 없습니다.`;
+    el.innerHTML = `<div class="res-empty">${msg}</div>`;
     return;
   }
-  el.innerHTML = cbModalList.map(b => {
+  el.innerHTML = vis.map(b => {
     const title = buildingTitle(b);
     const sub = cbRowSub(b);
     const phones = phoneRows(b);
+    const dir = cbModalMain ? (cbModalDir.get(b.id) || null) : null;
+    const dirBadge = dir ? `<span class="dir-badge db-${dir}">${CB_DIR_ARROW[dir]} ${CB_DIR_LABEL[dir]}</span>` : '';
     const phHtml = phones.length
       ? phones.map(p => `<div class="zi-ph-row"><span class="zi-num"><span class="lb">${esc(p.label)}</span>${esc(p.number)}</span><button type="button" class="mini zi-copy" data-copy="${esc(p.number)}">복사</button></div>`).join('')
       : `<div class="zi-num" style="color:#a9b1ba;font-size:12px;font-weight:600">등록된 번호 없음</div>`;
-    return `<div class="zi" data-cbid="${b.id}">
+    return `<div class="zi" data-cbid="${b.id}"${dir ? ` data-dir="${dir}"` : ''}>
       <span class="bar" data-k="${b.kind}"></span>
       <div class="zi-b">
-        <div class="zi-t1"><span class="zi-addr">${esc(b.core)}</span>${title ? `<span class="zi-name">${esc(title)}</span>` : ''}<span class="pill ${b.kind}">${b.kind === 'both' ? '임대인+관리인' : esc(b.kind)}</span></div>
+        <div class="zi-t1"><span class="zi-addr">${esc(b.core)}</span>${title ? `<span class="zi-name">${esc(title)}</span>` : ''}<span class="pill ${b.kind}">${b.kind === 'both' ? '임대인+관리인' : esc(b.kind)}</span>${dirBadge}</div>
         ${sub ? `<div class="zi-t2">${esc(sub)}</div>` : ''}
         <div class="zi-ph">${phHtml}</div>
       </div>
     </div>`;
   }).join('');
 }
+
+$('#tbCollapse').addEventListener('click', () => setMenuCollapsed(true));
+$('#menuPill').addEventListener('click', () => setMenuCollapsed(false));
+$('#cbmDirs').addEventListener('click', e => {
+  const chip = e.target.closest('.dir-chip'); if (!chip) return;
+  const d = chip.dataset.dir;
+  if (d === 'ALL') cbDirSel.clear();
+  else if (cbDirSel.has(d)) cbDirSel.delete(d);
+  else cbDirSel.add(d);
+  renderCbDirs();
+  renderCbModal();
+});
 
 $('#btnPinToggle').addEventListener('click', () => {
   pinsHidden = !pinsHidden;
@@ -1831,6 +2003,7 @@ $('#btnPinToggle').addEventListener('click', () => {
   btn.textContent = pinsHidden ? '📍 핀 보이기' : '📍 핀 숨기기';
   if (pinsHidden) closeSheet();
   applyFilter();
+  updateMenuDot();
   toast(pinsHidden ? '건물 핀을 숨겼습니다' : '건물 핀을 표시했습니다');
 });
 $('#btnBlocks').addEventListener('click', toggleBlocks);
@@ -1862,9 +2035,10 @@ $('#cbAll').addEventListener('click', () => openCbModal(false));
 $('#cbMain').addEventListener('click', () => openCbModal(true));
 $('#cbmClose').addEventListener('click', closeCbModal);
 $('#cbmCopyAll').addEventListener('click', async () => {
-  if (!cbModalList.length){ toast('복사할 건물이 없습니다'); return; }
-  const ok = await copyText(zoneCopyText(cbModalList));
-  toast(ok ? `${cbModalList.length}곳 연락처 복사됨` : '복사 실패');
+  const list = cbModalVisible;
+  if (!list.length){ toast('복사할 건물이 없습니다'); return; }
+  const ok = await copyText(zoneCopyText(list));
+  toast(ok ? `${list.length}곳 연락처 복사됨` : '복사 실패');
 });
 $('#cbmList').addEventListener('click', e => {
   if (e.target.closest('[data-copy]')) return;
